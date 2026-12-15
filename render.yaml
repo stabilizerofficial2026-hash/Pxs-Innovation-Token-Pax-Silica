@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: pxs-coin
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      # Project A (identity). Publishable key is public; secret key is server-only.
+      - key: SUPABASE_A_URL
+        sync: false
+      - key: SUPABASE_A_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_A_SECRET_KEY
+        sync: false
+      # Project B (rewards). Secret key is server-only. Never put either key in frontend code.
+      - key: SUPABASE_B_URL
+        sync: false
+      - key: SUPABASE_B_SECRET_KEY
+        sync: false
+      - key: APP_URL
+        sync: false

@@ -1,14 +1,16 @@
 {
-  "name": "pxs-innovation-token",
-  "version": "0.1.0",
+  "name": "pxs-coin",
+  "version": "1.2.0",
   "private": true,
-  "description": "PXS Innovation Token — Pax Silica Cloudflare Worker starter",
+  "description": "PXS Coin pre-launch rewards with Supabase Auth and PostgreSQL",
+  "main": "server.js",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "check": "wrangler types"
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "smoke:supabase": "node --env-file=.env scripts/smoke-supabase.js"
   },
-  "devDependencies": {
-    "wrangler": "^4.0.0"
-  }
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "UNLICENSED"
 }
