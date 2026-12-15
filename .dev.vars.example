@@ -1,0 +1,10 @@
+# Local-only placeholders. Do not put real privileged secrets in this file in Git.
+PAX_SILICA_SUPABASE_URL=https://YOUR_PAX_SILICA_A_PROJECT.supabase.co
+PAX_SILICA_SUPABASE_PUBLISHABLE_KEY=sb_publishable_REPLACE_ME
+PXS_REWARDS_SUPABASE_URL=https://YOUR_PXS_REWARDS_B_PROJECT.supabase.co
+PXS_REWARDS_SUPABASE_PUBLISHABLE_KEY=sb_publishable_REPLACE_ME
+
+# Privileged credentials belong in encrypted Cloudflare Worker secrets, never in Git:
+# PAX_SILICA_SUPABASE_SECRET_KEY
+# PXS_REWARDS_SUPABASE_SECRET_KEY
+# MINING_SIGNING_KEY
