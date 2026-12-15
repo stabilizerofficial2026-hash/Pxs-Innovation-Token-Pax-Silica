@@ -1,0 +1,1934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="PXS Innovation Token pre-launch rewards. Mine, earn daily bonuses and invite friends.">
+<title>PXS Innovation Token</title>
+<link rel="icon" href="assets/pxs-logo.webp">
+<!--PWA-START-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-180.png">
+<meta name="theme-color" content="#03060c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!--PWA-END-->
+<style>
+:root{
+  --bg:#06101f;--text:#eef7ff;--muted:#8aa0b8;
+  --cyan:#2dd4bf;--green:#2dd4bf;--gold:#d4af37;
+  --edge:rgba(45,212,191,.30);--edge-g:rgba(212,175,55,.45);
+  --panel:linear-gradient(180deg,rgba(10,30,58,.74),rgba(4,12,26,.84));
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--text);background:var(--bg);overflow-x:hidden;
+  font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1200px 720px at 50% -20%,#0c2e5c 0%,transparent 62%),radial-gradient(900px 620px at 100% 115%,#0b3b44 0%,transparent 58%),#02040b}
+button,input{font:inherit}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+h1,h2,h3{margin:0;letter-spacing:.2px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* Cards */
+.card{position:relative;background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:18px 20px;
+  box-shadow:inset 0 0 0 1px rgba(34,211,255,.05),0 0 28px -8px rgba(34,211,255,.38),0 22px 44px -24px #000;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card.green{border-color:var(--edge-g);box-shadow:inset 0 0 0 1px rgba(45,212,191,.06),0 0 28px -8px rgba(45,212,191,.42),0 22px 44px -24px #000}
+.label{font-size:14px;font-weight:600;color:var(--text)}
+.value{font-size:34px;font-weight:800;letter-spacing:.3px;font-variant-numeric:tabular-nums;line-height:1.15}
+.value.sm{font-size:22px}
+.unit{font-size:15px;font-weight:700;color:var(--muted);margin-left:6px}
+.sub{font-size:13px;color:var(--muted);margin-top:4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--edge-g);background:rgba(45,212,191,.1);color:var(--green);font-size:12px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+.pill.off{border-color:rgba(138,160,184,.35);background:rgba(138,160,184,.08);color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;display:inline-block}
+
+/* Buttons */
+.btn-green{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:14px;cursor:pointer;
+  background:linear-gradient(180deg,#2dd4bf,#16d75b);color:#03130a;font-weight:800;font-size:16px;letter-spacing:.3px;
+  box-shadow:0 0 0 1px rgba(45,212,191,.6),0 0 26px rgba(45,212,191,.45),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .15s,opacity .2s}
+.btn-green:active{transform:scale(.98)}
+.btn-green:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.btn-green.block{width:100%}
+.btn-blue{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;cursor:pointer;
+  background:rgba(34,211,255,.08);color:var(--text);border:1px solid var(--cyan);box-shadow:0 0 18px rgba(34,211,255,.3);font-weight:700;font-size:14px;white-space:nowrap}
+.btn-blue:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.btn-blue.ghost{border-color:var(--edge);box-shadow:none}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13px;padding:8px 0;display:block;margin:10px auto 0}
+.link:hover{color:var(--green)}
+.link-inline{background:none;border:0;color:var(--green);font-weight:700;cursor:pointer;padding:0}
+.icon-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--edge);background:rgba(6,18,36,.75);color:var(--text);display:grid;place-items:center;font-size:20px;cursor:pointer;flex:none}
+.icon-btn:hover{border-color:var(--cyan)}
+.avatar{width:58px;height:58px;border-radius:50%;border:2px solid var(--green);background:linear-gradient(160deg,#22d3ff,#1b4dff);color:#fff;font-weight:800;font-size:22px;cursor:pointer;display:grid;place-items:center;flex:none;box-shadow:0 0 18px rgba(45,212,191,.35)}
+
+/* Header */
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:10px 22px;min-height:104px}
+.menu-btn{display:none}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-name{font-size:32px;font-weight:900;letter-spacing:1px;line-height:1;background:linear-gradient(180deg,#ffffff,#9fb7cc);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.brand-sub{font-size:18px;font-weight:800;font-style:italic;letter-spacing:3px;color:var(--green);margin-top:6px;white-space:nowrap}
+.tagline{flex:1;text-align:center;font-size:14px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.tools{display:flex;align-items:center;gap:14px}
+
+/* Sidebar */
+.side{display:flex;flex-direction:column;gap:8px;padding:4px 4px 16px 16px}
+.sn{display:flex;align-items:center;gap:14px;width:100%;padding:11px 16px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--text);font-weight:600;text-align:left;cursor:pointer}
+.sn:hover:not(:disabled){border-color:var(--edge);background:rgba(34,211,255,.05)}
+.sn.on{background:linear-gradient(90deg,#2dd4bf,#16c653);color:#03130a;box-shadow:0 0 24px rgba(45,212,191,.5)}
+.sn:disabled{opacity:.5;cursor:not-allowed}
+.sn .ic{width:24px;text-align:center;font-size:18px;flex:none}
+.soon-tag{margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--cyan);color:#02101a}
+.community{margin-top:auto;padding:12px 14px;text-align:center}
+.community .big-ic{font-size:24px}
+.community b{display:block;margin-top:6px;color:var(--green);font-size:14px;letter-spacing:.4px}
+
+/* Page */
+#page{padding:0 18px 36px;min-width:0}
+.page-title{font-size:26px;font-weight:800;margin:6px 0 14px}
+.page-narrow{max-width:760px;margin:0 auto;display:grid;gap:16px;min-width:0}
+.card{min-width:0}
+.copyrow{flex-wrap:wrap}
+.copyrow input{flex:1 1 180px;min-width:0}
+.copyrow .btn-blue{flex:0 0 auto}
+.sub{overflow-wrap:anywhere}
+.note-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;border-color:rgba(255,179,92,.45);box-shadow:0 0 24px -8px rgba(255,179,92,.35)}
+.note-row span{color:var(--text)}
+
+/* Home: one grid, mobile order by default, desktop areas from 1100px */
+.home{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "balance" "engine" "ring" "net" "time" "stream" "sys" "activity" "daily"}
+.home>.stage{grid-area:hero}
+.home>.balance{grid-area:balance}
+.home>.engine{grid-area:engine}
+.home>.ring-card{grid-area:ring}
+.home>.net{grid-area:net}
+.home>.time{grid-area:time}
+.home>.stream{grid-area:stream}
+.home>.sys{grid-area:sys}
+.home>.activity{grid-area:activity}
+.home>.daily{grid-area:daily}
+@media (min-width:1100px){
+  .home{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 340px;grid-template-areas:"hero hero balance" "hero hero engine" "ring net time" "stream stream activity" "sys sys daily"}
+}
+.stage{position:relative;min-height:540px;border-radius:24px;overflow:hidden;border:1px solid var(--edge);background:#02060f;box-shadow:0 0 34px -10px rgba(34,211,255,.45)}
+.vslot{position:absolute;inset:0}
+.vslot video{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 60% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 60% 52%,#000 58%,transparent 100%)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(2,4,11,.9) 0%,rgba(2,4,11,.35) 40%,transparent 70%)}
+.headline{position:absolute;left:38px;top:50%;transform:translateY(-50%);z-index:2;max-width:400px}
+.headline h1{font-size:46px;line-height:1.08;font-weight:800}
+.headline h1 em{display:block;font-style:italic;color:var(--green);text-shadow:0 0 22px rgba(45,212,191,.5)}
+.headline p{color:#c9d8e6;margin:16px 0 24px;font-size:15px}
+.balance{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.balance .btn-blue{grid-column:1/-1;justify-self:end}
+.bal-ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;border:1px solid var(--edge-g);background:rgba(45,212,191,.08);color:var(--green);box-shadow:0 0 18px rgba(45,212,191,.25)}
+.bal-ico svg{width:30px;height:30px}
+.sim{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px dashed rgba(138,160,184,.55);color:var(--muted);margin-left:8px;vertical-align:middle;white-space:nowrap}
+.engine .hash{font-size:46px;font-weight:800;color:var(--green);text-shadow:0 0 22px rgba(45,212,191,.5);font-variant-numeric:tabular-nums;line-height:1.05}
+.engine .hash .unit{font-size:20px;color:var(--text);text-shadow:none}
+.chart{margin-top:10px}
+.chart svg{display:block;width:100%;height:100px}
+.chart polyline{fill:none;stroke:var(--green);stroke-width:2.2;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(45,212,191,.8))}
+.chart rect{fill:rgba(45,212,191,.16);stroke:rgba(45,212,191,.35);stroke-width:.6}
+.chart circle{fill:#fff;filter:drop-shadow(0 0 6px var(--green))}
+.ring-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring-card .ring{width:160px;height:160px;margin:6px auto 4px}
+.ring-card .pct{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.net .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(34,211,255,.12)}
+.net .item:last-child{border-bottom:0}
+.net .item b{font-size:17px;font-variant-numeric:tabular-nums}
+.delta{font-size:12px;color:var(--green);margin-left:6px;font-weight:700}
+.time .clock{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px;margin:10px 0 14px;text-shadow:0 0 18px rgba(34,211,255,.35)}
+.stream .line{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#9be9ff;padding:7px 0;border-bottom:1px solid rgba(34,211,255,.1);white-space:nowrap;overflow:hidden}
+.stream .line span:first-child{overflow:hidden;text-overflow:ellipsis}
+.stream .line b{color:var(--green);font-weight:700}
+.stream .spark{display:flex;align-items:flex-end;gap:3px;height:34px;margin-top:10px}
+.stream .spark i{flex:1;height:var(--h,30%);background:linear-gradient(180deg,#5ef2ff,#1aa36b);border-radius:2px;transition:height .6s ease}
+.sys .row2{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}
+.sysbar{height:9px;border-radius:999px;background:rgba(138,160,184,.15);overflow:hidden;margin-top:6px}
+.sysbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#22d3ff,#2dd4bf);transition:width .8s ease;box-shadow:0 0 10px rgba(34,211,255,.5)}
+.act-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(34,211,255,.12);font-size:14px}
+.act-row:last-child{border-bottom:0}
+.act-row b{color:var(--green);font-variant-numeric:tabular-nums}
+.act-row small{color:var(--muted)}
+.daily{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.gift{width:86px;height:86px;border-radius:16px;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle at 50% 40%,rgba(45,212,191,.25),transparent 70%);filter:drop-shadow(0 0 14px rgba(45,212,191,.45))}
+.daily .btn-green{grid-column:1/-1;justify-self:start}
+.ribbon{margin:26px 0 0;text-align:center;font-weight:800;letter-spacing:7px;font-size:15px;color:var(--green);text-shadow:0 0 16px rgba(45,212,191,.7);padding:14px;border-top:1px solid var(--edge-g);border-bottom:1px solid var(--edge-g);background:linear-gradient(90deg,transparent,rgba(45,212,191,.06),transparent)}
+
+/* Mining / rewards / profile / wallet */
+.ring{display:block;width:230px;height:230px;margin:8px auto 18px}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:rgba(34,211,255,.14)}
+.ring .fg{stroke:var(--green);stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(45,212,191,.7));transition:stroke-dashoffset .9s ease}
+.center{text-align:center}
+.copyrow{display:flex;gap:10px;align-items:center;margin:14px 0 10px}
+.copyrow input{flex:1;min-width:0;padding:13px 14px;border:1px solid var(--edge);border-radius:12px;background:rgba(3,12,24,.75);color:var(--text);font-size:13px}
+.copyrow .btn-blue{min-height:46px}
+.countdown{font-size:clamp(28px,5vw,42px);font-weight:800;margin:16px 0 8px;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(45,212,191,.4)}
+.soon-badge{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--edge-g);background:rgba(45,212,191,.1);color:#c9ffd6;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0;padding-left:12px;border-left:2px solid var(--green)}
+
+/* Bottom navigation (phones and tablets) */
+.bottomnav{display:none}
+
+/* Auth */
+.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);gap:32px;align-items:center;max-width:1240px;margin:auto;padding:28px}
+.auth-card{width:100%;max-width:460px;justify-self:center;padding:30px 28px}
+.auth-head{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+.auth-head .t1{font-weight:900;font-size:24px;letter-spacing:2px}
+.auth-head .t2{color:var(--green);letter-spacing:4px;font-weight:800;font-size:12px}
+.card-tag{color:var(--muted);font-size:13px;text-align:center;margin:14px 0 18px}
+.seg{display:flex;padding:4px;border:1px solid var(--edge);border-radius:14px;background:rgba(3,12,24,.75);margin-bottom:12px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+.seg button.on{background:linear-gradient(90deg,#2dd4bf,#16c653);color:#03130a;box-shadow:0 0 18px rgba(45,212,191,.4)}
+.field{position:relative;display:flex;align-items:center;min-height:54px;margin:10px 0;border:1px solid rgba(34,211,255,.22);border-radius:14px;background:rgba(3,12,24,.75);padding-left:14px;transition:border-color .2s,box-shadow .2s}
+.field:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(45,212,191,.12)}
+.field .ico{width:22px;text-align:center;opacity:.85;flex:none}
+.field input{flex:1;width:auto;min-width:0;border:0;margin:0;padding:14px 12px;background:transparent;color:var(--text);box-shadow:none;outline:none;font-size:15px}
+.field input::placeholder{color:#8197ab}
+.field .tick{color:var(--green);opacity:0;padding:0 4px;transition:opacity .2s;font-weight:900}
+.field.ok .tick{opacity:1}
+.field .eye{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 14px;font-size:16px;flex:none;min-height:54px}
+.auth-card .btn-green{width:100%;margin-top:8px}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin:18px 0 0}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:80;max-width:min(92vw,460px);padding:12px 20px;border-radius:14px;text-align:center;font-size:14px;color:var(--text);background:rgba(5,16,30,.96);border:1px solid var(--edge-g);box-shadow:0 16px 44px rgba(0,0,0,.6)}
+
+/* Hero video: respect reduced motion */
+/* Laptop */
+@media (max-width:1366px){
+  .app{grid-template-columns:184px minmax(0,1fr)}
+  .headline h1{font-size:40px}
+  .tagline{font-size:12px;letter-spacing:3px}
+}
+
+/* Tablet and phone: sidebar becomes a drawer, bottom navigation appears */
+@media (max-width:1099px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .side{position:fixed;left:0;top:0;bottom:0;width:270px;z-index:70;background:#050d1a;border-right:1px solid var(--edge);padding:20px 14px;transform:translateX(-102%);transition:transform .25s ease;overflow:auto}
+  .side.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.7)}
+  .tagline{display:none}
+  .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;gap:2px;padding:8px;border-radius:22px;background:rgba(5,14,28,.96);border:1px solid var(--edge-g);box-shadow:0 0 30px rgba(45,212,191,.25),0 18px 40px rgba(0,0,0,.7)}
+  .bottomnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;border:0;border-radius:16px;background:transparent;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer}
+  .bottomnav button .ic{font-size:20px}
+  .bottomnav button.on{color:var(--green);background:rgba(45,212,191,.1);box-shadow:inset 0 0 0 1px rgba(45,212,191,.4)}
+  #page{padding:0 14px 120px}
+}
+
+/* Phone */
+@media (max-width:640px){
+  .topbar{padding:10px 12px;gap:10px;min-height:84px}
+  .brand-name{font-size:20px;letter-spacing:.5px}
+  .brand-sub{font-size:12px;letter-spacing:2px;margin-top:3px}
+  .tools{gap:8px}
+  .icon-btn{width:44px;height:44px}
+  .avatar{width:46px;height:46px;font-size:18px}
+  #conn{display:none}
+  .stage{min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding-top:300px}
+  .stage::after{background:linear-gradient(180deg,rgba(2,4,11,0) 0%,rgba(2,4,11,.92) 42%,#02060f 100%)}
+  .vslot{top:0;bottom:auto;height:300px}
+  .vslot video{-webkit-mask-image:none;mask-image:none;object-position:50% 35%}
+  .headline{position:relative;left:auto;top:auto;transform:none;max-width:none;padding:0 20px 22px}
+  .headline h1{font-size:30px}
+  .headline p{font-size:14px;margin:10px 0 16px}
+  .btn-green{min-height:48px;padding:0 22px;font-size:15px}
+  .value{font-size:30px}
+  .balance{grid-template-columns:auto minmax(0,1fr)}
+  .balance .btn-blue{grid-column:1/-1;width:100%;justify-content:center}
+  .ribbon{letter-spacing:4px;font-size:12px;margin-top:20px}
+  .auth{grid-template-columns:minmax(0,1fr);padding:12px;gap:14px}
+  .auth-card{padding:22px 18px}
+  .ring{width:200px;height:200px}
+}
+
+/* ===== Premium layer ===== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+:root{
+  --bg:#03060c;--text:#f2f7fc;--muted:#8fa3b8;
+  --cyan:#38d6ff;--green:#2dd4bf;
+  --edge:rgba(255,255,255,.08);--edge-g:rgba(45,212,191,.28);
+  --panel:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  --shadow:0 1px 0 rgba(255,255,255,.05) inset,0 24px 48px -28px rgba(0,0,0,.9);
+}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.005em;
+  background:radial-gradient(1100px 640px at 50% -18%,rgba(56,214,255,.14),transparent 60%),
+             radial-gradient(900px 560px at 100% 110%,rgba(45,212,191,.09),transparent 60%),#03060c}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.018)),rgba(7,14,24,.72);
+  border:1px solid var(--edge);border-radius:22px;box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.card.green{border-color:var(--edge-g);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 48px -28px rgba(45,212,191,.35)}
+.card:hover{border-color:rgba(255,255,255,.14)}
+.label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.value{font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sub{color:var(--muted)}
+.sim{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9fb4c8;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px 8px;background:rgba(255,255,255,.04)}
+.btn-green{background:linear-gradient(180deg,#2dd4bf,#2dd4bf);color:#04130a;font-weight:700;letter-spacing:.01em;border-radius:14px;
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 12px 26px -12px rgba(45,212,191,.65);transition:transform .2s,filter .2s,box-shadow .2s}
+.btn-green:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 16px 32px -12px rgba(45,212,191,.8)}
+.btn-blue{background:linear-gradient(180deg,rgba(56,214,255,.22),rgba(56,214,255,.08));border:1px solid rgba(56,214,255,.35);color:#e6f8ff;font-weight:600;border-radius:14px;transition:transform .2s,background .2s}
+.btn-blue:hover:not(:disabled){transform:translateY(-1px);background:linear-gradient(180deg,rgba(56,214,255,.3),rgba(56,214,255,.12))}
+.pill{background:rgba(45,212,191,.08);border-color:var(--edge-g);font-size:12px;font-weight:600;letter-spacing:.02em}
+.sn{border-radius:12px;font-weight:600;color:#b9cadb;transition:background .2s,color .2s}
+.sn:hover:not(:disabled){background:rgba(255,255,255,.04);border-color:var(--edge);color:#fff}
+.sn.on{background:linear-gradient(180deg,#2dd4bf,#2dd4bf);color:#04130a;box-shadow:0 10px 24px -12px rgba(45,212,191,.8)}
+.sn .ic{display:flex;justify-content:center}
+.sn .ic svg,.big-ic svg,.gift svg,.bal-ico svg,.icon-btn svg,.bottomnav .ic svg{width:20px;height:20px}
+.gift svg{width:48px;height:48px}
+.bottomnav .ic{display:flex;justify-content:center}
+.field{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:14px;transition:border-color .2s,box-shadow .2s,background .2s}
+.field:focus-within{border-color:rgba(45,212,191,.6);box-shadow:0 0 0 4px rgba(45,212,191,.12);background:rgba(255,255,255,.05)}
+.field .ico{color:var(--muted);width:20px;height:20px;display:flex;align-items:center;justify-content:center}
+.field .ico svg{width:20px;height:20px}
+.field .eye{display:flex;align-items:center;justify-content:center}
+.field .eye svg{width:20px;height:20px}
+.seg{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:16px}
+.seg button{border-radius:12px;font-weight:600;transition:background .25s,color .25s}
+.auth-card{border-radius:28px;padding:34px 30px}
+.auth-head .t1{font-weight:800;letter-spacing:.14em}
+.auth-head .t2{font-weight:700;letter-spacing:.32em}
+.icon-btn{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);border-radius:14px;transition:background .2s,border-color .2s}
+.icon-btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.avatar{border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 3px rgba(3,6,12,.9),0 0 0 4px rgba(45,212,191,.35)}
+.act-row{border-bottom:1px solid rgba(255,255,255,.06)}
+.ribbon{letter-spacing:.32em;color:#6f8498}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#page>*,.home>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.home>*:nth-child(2){animation-delay:.04s}.home>*:nth-child(3){animation-delay:.08s}.home>*:nth-child(4){animation-delay:.12s}
+.home>*:nth-child(5){animation-delay:.16s}.home>*:nth-child(6){animation-delay:.2s}.home>*:nth-child(7){animation-delay:.24s}
+@media (max-width:640px){
+  .auth-card{padding:26px 22px;border-radius:24px}
+  .value{letter-spacing:-.03em}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== end premium layer ===== */
+
+/* ===== Dashboard + mining: same palette as the register screen ===== */
+.stage{background:#04080f;border-color:rgba(255,255,255,.08);box-shadow:0 40px 90px -40px rgba(56,214,255,.35),0 1px 0 rgba(255,255,255,.05) inset}
+.headline h1{font-weight:700;letter-spacing:-.025em}
+.headline h1 em{color:var(--green);text-shadow:none;font-weight:800}
+.headline p{color:#b8c9d9}
+.brand-sub{letter-spacing:.32em;font-style:normal}
+.bal-ico{border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(45,212,191,.18),rgba(45,212,191,.05));color:#2dd4bf;box-shadow:none}
+.engine .hash{color:#f2f7fc;text-shadow:none;font-weight:700;letter-spacing:-.03em}
+.engine .hash .unit{color:var(--muted);font-weight:600}
+.chart polyline{stroke:#2dd4bf;stroke-width:2;filter:none}
+.chart rect{fill:rgba(45,212,191,.14);stroke:rgba(45,212,191,.3)}
+.chart circle{fill:#e9fff0;filter:none}
+.ring-card .pct{font-weight:700;letter-spacing:-.02em}
+.ring circle{stroke-width:7}
+.ring .bg{stroke:rgba(255,255,255,.08)}
+.ring .fg{stroke:#2dd4bf;filter:none}
+.net .item{border-bottom:1px solid rgba(255,255,255,.06)}
+.delta{color:#2dd4bf;font-weight:600}
+.stream .line{color:#cfe0ee;border-bottom:1px solid rgba(255,255,255,.06)}
+.stream .line b{color:#2dd4bf}
+.stream .spark i{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(45,212,191,.55));border-radius:3px}
+.sysbar{background:rgba(255,255,255,.08);height:8px}
+.sysbar i{background:linear-gradient(90deg,#2dd4bf,#2dd4bf);box-shadow:none}
+.gift{width:76px;height:76px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:linear-gradient(180deg,rgba(45,212,191,.16),rgba(45,212,191,.04));filter:none}
+.gift svg{color:#2dd4bf}
+.ribbon{text-shadow:none;letter-spacing:.32em;font-size:12px;font-weight:700;color:#8fa3b8;background:none;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.act-row b{color:#2dd4bf}
+.page-title{font-weight:700;letter-spacing:-.025em}
+.page-narrow .card.center .ring{width:200px;height:200px}
+@media (max-width:640px){
+  .headline h1{font-size:30px;letter-spacing:-.03em}
+  .stage{min-height:0}
+  .gift{width:64px;height:64px}
+}
+/* ===== end dashboard layer ===== */
+
+/* ===== Batch 1: feature tiles, achievement rows, empty states ===== */
+.tile{width:56px;height:56px;border-radius:16px;flex:none;object-fit:cover;display:block}
+.ach-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.ach-row:last-child{border-bottom:0}
+.ach-row b{font-weight:600}
+.empty{text-align:center;padding:30px 22px}
+.empty .tile{margin:0 auto 14px;width:76px;height:76px;border-radius:20px}
+.empty b{display:block;font-size:16px;margin-bottom:6px;font-weight:600}
+.install-card{}
+/* ===== end batch 1 ===== */
+
+/* ===== Auth: full-screen register / log in card (banner removed) ===== */
+.auth{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;max-width:none;margin:0;min-height:100vh;padding:28px 18px;gap:0}
+.auth-card{max-width:460px;width:100%;justify-self:center}
+@media (max-width:640px){.auth{padding:18px 14px}.auth-card{padding:26px 22px;border-radius:24px}}
+/* ===== end auth ===== */
+
+/* ===== Batch 2: detail rows ===== */
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.item:last-child{border-bottom:0}
+.item b{font-weight:600;text-align:right}
+/* ===== end batch 2 ===== */
+
+/* ===== Welcome intro ===== */
+.intro{position:fixed;inset:0;z-index:200;background:radial-gradient(900px 600px at 50% -10%,rgba(56,214,255,.16),transparent 60%),#03060c;overflow:hidden;touch-action:pan-y;user-select:none}
+.intro.hidden{display:none!important}
+.intro-skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:3;background:none;border:0;color:var(--muted);font-weight:600;font-size:14px;padding:10px 12px;cursor:pointer}
+.intro-splash{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .5s ease}
+.intro-logo{position:relative;width:176px;height:176px;display:grid;place-items:center;margin:0 auto}
+.intro-logo img{width:150px;height:150px;border-radius:50%;animation:introIn .9s cubic-bezier(.2,.7,.2,1) both}
+.intro-logo::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--green);border-right-color:rgba(56,214,255,.55);animation:introSpin 1.3s linear infinite}
+.intro-wordmark{text-align:center;margin-top:26px}
+.intro-wordmark b{display:block;font-size:26px;letter-spacing:.16em;font-weight:800}
+.intro-wordmark span{display:block;color:var(--green);letter-spacing:.34em;font-size:11px;font-weight:700;margin-top:8px}
+@keyframes introIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes introSpin{to{transform:rotate(360deg)}}
+.intro-slides{position:absolute;inset:0;display:flex;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .45s ease;opacity:0;pointer-events:none}
+.intro-slide{flex:0 0 100%;display:flex;flex-direction:column;justify-content:center;padding:0 28px 170px;max-width:520px;width:100%;margin:0 auto}
+.intro-slide h2{font-size:34px;line-height:1.12;letter-spacing:-.03em;margin:0 0 14px;font-weight:700}
+.intro-slide p{color:var(--muted);font-size:16px;margin:0}
+.intro-foot{position:absolute;left:0;right:0;bottom:0;padding:20px 24px calc(26px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:20px;align-items:center;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.intro.ready .intro-splash{opacity:0;pointer-events:none}
+.intro.ready .intro-slides,.intro.ready .intro-foot{opacity:1;pointer-events:auto}
+.intro-dots{display:flex;gap:8px}
+.intro-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.2);transition:width .3s ease,background .3s ease}
+.intro-dots i.on{width:24px;background:var(--green)}
+.intro-cta{width:100%;max-width:520px}
+@media (prefers-reduced-motion:reduce){.intro-logo img,.intro-logo::before{animation:none}.intro-slides{transition:none}}
+/* ===== Visible form labels ===== */
+.field{flex-wrap:wrap;align-items:center}
+.flabel{flex-basis:100%;order:-1;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);padding:12px 0 0 2px;pointer-events:none}
+.field input{padding-top:6px;padding-bottom:12px}
+/* ===== end intro + labels ===== */
+
+/* ===== Mining Node simulator + shared page width ===== */
+@media (min-width:1100px){#page{max-width:1280px;margin:0 auto;width:100%}.page-narrow{max-width:880px}}
+.home>.card{height:100%}
+.head{display:flex;align-items:center;gap:10px;min-width:0}
+.tile-s{width:36px;height:36px;border-radius:12px;object-fit:cover;flex:none;display:block}
+.mine-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);min-width:0}
+.m-node{display:flex;flex-direction:column;gap:22px}
+.node-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.node-body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.node-ring{position:relative;width:216px;height:216px}
+.node-ring .ring{display:block;width:100%;height:100%;margin:0}
+.node-ring-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.node-ring-c b{font-size:36px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.node-ring-c small{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.node-readout{display:flex;flex-direction:column;gap:6px;min-width:0}
+.big{font-size:44px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.big .unit{font-size:18px;color:var(--muted);font-weight:600}
+.node-hash{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+.node-hash b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.node-hash small{color:var(--muted)}
+.node-actions{display:flex;gap:12px;flex-wrap:wrap}
+.node-actions .btn-green{flex:1 1 200px}
+.node-actions .btn-blue{flex:1 1 180px}
+.m-time .clock{font-size:40px;font-weight:700;letter-spacing:-.02em;margin:14px 0 8px;font-variant-numeric:tabular-nums}
+.m-metrics{display:flex;flex-direction:column;justify-content:center}
+@media (min-width:900px){
+  .mine-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .m-node{grid-column:span 7;grid-row:span 2}
+  .m-time,.m-metrics{grid-column:span 5}
+  .m-chart{grid-column:span 7}
+  .m-sys{grid-column:span 5}
+  .m-stream,.m-history{grid-column:span 12}
+}
+@media (max-width:640px){
+  .node-body{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .node-ring{width:200px;height:200px}
+  .node-readout{align-items:center}
+  .node-hash{justify-content:center}
+  .big{font-size:38px}
+}
+/* ===== end mining node ===== */
+
+/* ===== Whitepaper + profile flag ===== */
+.wp{display:grid;gap:14px}
+.wp-meta{color:var(--muted);font-size:13px;margin:0 2px}
+.wp-notice{border-color:rgba(255,191,71,.35)}
+.wp-notice .label{color:#ffc86b}
+.wp-sec{padding:0;overflow:hidden}
+.wp-sec summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wp-sec summary::-webkit-details-marker{display:none}
+.wp-sec summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s;margin-right:4px;flex:none}
+.wp-sec[open] summary::after{transform:rotate(-135deg)}
+.wp-body{padding:0 20px 20px;color:#c8d6e4;font-size:15px;line-height:1.6}
+.wp-body h4{margin:18px 0 8px;color:var(--text);font-size:15px}
+.wp-body p{margin:0 0 12px}
+.wp-body ul{margin:0 0 14px;padding-left:20px}
+.wp-body li{margin:4px 0}
+.wp-fig{margin:4px 0 16px}
+.wp-fig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+.wp-fig.wp-hero{margin:0 0 4px}
+.wp-fig figcaption{color:var(--muted);font-size:12px;margin-top:6px}
+.wp-table-wrap{overflow-x:auto;margin:6px 0 16px;border:1px solid rgba(255,255,255,.08);border-radius:14px}
+.wp-table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+.wp-table th,.wp-table td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+@media (max-width:640px){.wp-table{min-width:0}.wp-table th,.wp-table td{padding:9px 10px;white-space:normal;word-break:break-word;vertical-align:top}}
+.wp-table th{color:var(--muted);font-weight:600;background:rgba(255,255,255,.03)}
+.flag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:12px}
+.flag-opt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.flag-opt:hover{background:rgba(255,255,255,.06)}
+.flag-opt.on{border-color:var(--green);box-shadow:0 0 0 3px rgba(45,212,191,.15)}
+.flag-opt svg{width:56px;height:38px;border-radius:6px;display:block}
+.flag-init{width:56px;height:38px;display:grid;place-items:center;border-radius:6px;background:linear-gradient(160deg,#22d3ff,#1b4dff);font-weight:800}
+.avatar.flagged{padding:0;overflow:hidden;background:#0b1220}
+.avatar.flagged svg{width:100%;height:100%;display:block}
+/* ===== end whitepaper + flag ===== */
+
+/* ===== FAQ ===== */
+.faq{border-top:1px solid rgba(255,255,255,.06);padding:12px 0}
+.faq:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;padding:4px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{margin:8px 0 0}
+/* ===== end FAQ ===== */
+
+/* ===== Live support ===== */
+.support-card{display:grid;gap:12px}
+.human-btn{width:100%;padding:14px;font-weight:700;letter-spacing:.04em}
+.chat-status{font-size:13px;color:#2dd4bf;font-weight:600}
+.chat-log{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;padding:4px 2px;scroll-behavior:smooth}
+.bubble{max-width:86%;padding:10px 13px;border-radius:16px;line-height:1.5;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.bubble small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.bubble.bot{align-self:flex-start;background:rgba(56,214,255,.08);border:1px solid rgba(56,214,255,.2)}
+.bubble.admin{align-self:flex-start;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.25)}
+.bubble.user{align-self:flex-end;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.chat-options{display:flex;gap:8px;flex-wrap:wrap}
+.chat-options:empty{display:none}
+.chat-cats{display:grid;gap:10px}
+.chat-cat{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chat-cat .label{width:100%;margin-bottom:2px}
+.chip{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:var(--text);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:rgba(56,214,255,.5)}
+.chat-form{display:flex;gap:8px}
+.chat-form input{flex:1;min-width:0}
+.chat-note{min-height:1em;color:#ffc86b;margin:0}
+.fab-human{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:70;border:1px solid rgba(56,214,255,.45);background:linear-gradient(180deg,rgba(56,214,255,.28),rgba(56,214,255,.1));color:#e6f8ff;font-weight:700;font-size:12px;letter-spacing:.06em;border-radius:999px;padding:11px 16px;box-shadow:0 12px 28px -12px rgba(56,214,255,.6);cursor:pointer}
+@media (min-width:1100px){.fab-human{bottom:24px;right:28px}}
+@media (max-width:1099px){.fab-human{padding:8px 14px;font-size:11px}}
+body.help-tab .fab-human{display:none}
+#page .row{flex-wrap:wrap;gap:8px}
+#page .head .sim{white-space:nowrap}
+/* ===== end live support ===== */
+
+/* ===== Wallet dashboard ===== */
+.w-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start;background:linear-gradient(180deg,rgba(45,212,191,.08),rgba(255,255,255,.02)),rgba(7,14,24,.8);border-color:rgba(45,212,191,.22)}
+.w-sub{margin:4px 0 14px}
+.w-balance{display:flex;align-items:baseline;gap:10px;font-size:46px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.w-unit{font-size:18px;color:#8ff5a8;font-weight:700}
+.w-hero-side{border-left:1px solid rgba(255,255,255,.08);padding-left:18px}
+.w-hero{position:relative;overflow:hidden;isolation:isolate}
+/* Desktop: the loop sits in the right half of the card, so the 16:9 coin is cropped only at the sides. */
+.w-hero{min-height:240px}
+.w-hero .vslot{position:absolute;top:0;right:0;bottom:0;left:auto;width:56%;z-index:0;pointer-events:none}
+.w-hero .vslot video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.85;-webkit-mask-image:none;mask-image:none}
+.w-hero .vslot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,14,24,.97) 0%,rgba(7,14,24,.75) 28%,rgba(7,14,24,.15) 100%)}
+.w-hero>.w-hero-main,.w-hero>.w-hero-side,.w-hero>.w-disclaimer{position:relative;z-index:1}
+@media (max-width:640px){
+  .w-hero{min-height:0}
+  .w-hero .vslot{top:0;right:0;left:0;bottom:auto;width:auto;height:170px}
+  .w-hero .vslot video{height:170px;object-position:50% 45%}
+  .w-hero .vslot::after{background:linear-gradient(180deg,rgba(7,14,24,.2),rgba(7,14,24,.96) 170px)}
+  .w-hero>.w-hero-main{padding-top:110px}
+}
+@media (prefers-reduced-motion:reduce){.w-hero .vslot video{display:none}}
+.w-date{font-size:18px;font-weight:700;margin-top:6px}
+.w-disclaimer{grid-column:1/-1;margin:0;color:var(--muted);font-size:12px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+.w-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.w-action{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);color:var(--text);cursor:pointer}
+.w-action:hover{border-color:rgba(255,255,255,.16)}
+.w-ic{width:22px;height:22px;color:#9fb4c8}
+.w-name{font-weight:600;font-size:14px}
+.w-lock{position:absolute;top:8px;right:8px;width:12px;height:12px;color:#ffc86b}
+.w-soon{font-size:11px;color:var(--muted);letter-spacing:.03em}
+.w-explain{min-height:1.4em;margin:8px 2px 0;font-size:13px;color:#ffc86b}
+.w-announce{padding:14px 18px;border-color:rgba(45,212,191,.18)}
+.w-announce .sub{margin:4px 0 0}
+.w-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.w-two{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:10px 0 12px}
+.w-full{width:100%;margin-top:6px}
+.w-ring{position:relative;width:104px;height:104px;border-radius:50%;background:conic-gradient(#2dd4bf var(--p,0%),rgba(255,255,255,.08) 0)}
+.w-ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#070e18}
+.w-ring-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.w-ring-c b{font-size:18px;font-weight:700}
+.w-ring-c small{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.w-count{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0}
+.w-amount{font-size:26px;font-weight:700;margin:4px 0}
+.w-kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.w-kv:last-child{border-bottom:0}
+.w-donut{width:120px;height:120px;border-radius:50%;position:relative}
+.w-donut::after{content:"";position:absolute;inset:26px;border-radius:50%;background:#070e18}
+.w-legend{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.w-legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+.w-legend i{width:10px;height:10px;border-radius:3px;display:block}
+.w-tx-wrap{overflow-x:auto;margin-top:10px}
+.w-tx{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.w-tx th,.w-tx td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+.w-tx th{color:var(--muted);font-weight:600;font-size:12px}
+.w-launchcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.w-launchcard .sub{margin:0}
+@media (max-width:820px){
+  .w-hero{grid-template-columns:1fr}
+  .w-hero-side{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}
+  .w-balance{font-size:38px}
+  .w-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .w-grid{grid-template-columns:1fr}
+  .w-launchcard{grid-template-columns:1fr}
+}
+/* ===== end wallet dashboard ===== */
+
+/* ===== Design system v2: premium, calm, trustworthy. Structure and classes unchanged; styling only. ===== */
+:root{
+  --surface-1:linear-gradient(180deg,rgba(15,25,42,.94),rgba(7,13,24,.97));
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.14);
+  --accent-soft:rgba(45,212,191,.10);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+#page .card{
+  background:var(--surface-1);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px 20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 16px 36px -22px rgba(0,0,0,.75);
+  transition:border-color .2s var(--ease),transform .2s var(--ease);
+}
+#page .card:hover{border-color:var(--line-strong)}
+#page .label{
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+}
+#page .value,#page .w-balance,#page .unit,#page b{font-variant-numeric:tabular-nums}
+#page .sub{color:var(--muted);line-height:1.55}
+#page .pill{background:var(--accent-soft);border-color:rgba(45,212,191,.28);letter-spacing:.06em}
+#page .btn-green{
+  background:linear-gradient(180deg,#2dd4bf,#2dd4bf);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -12px rgba(45,212,191,.6);
+  transition:transform .15s var(--ease),filter .2s var(--ease);
+}
+#page .btn-green:hover{filter:brightness(1.05)}
+#page .btn-blue{
+  background:rgba(255,255,255,.03);border:1px solid var(--line-strong);color:var(--text);
+  transition:border-color .2s var(--ease),background .2s var(--ease),transform .15s var(--ease);
+}
+#page .btn-blue:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
+#page button:active{transform:scale(.98)}
+#page button:focus-visible,#page a:focus-visible,#page input:focus-visible{
+  outline:2px solid var(--green);outline-offset:3px;border-radius:12px;
+}
+#page .card.center,#page .card .sub:first-child{letter-spacing:0}
+@media (prefers-reduced-motion:reduce){
+  #page .card,#page .btn-green,#page .btn-blue,#page button{transition:none!important}
+  #page button:active{transform:none}
+}
+/* Help & Support layout fixes: the chat card fills its column; badge, buttons and chat stay inside the card. */
+.page-narrow>*{min-width:0;width:100%;max-width:100%;justify-self:stretch}
+.support-card{width:100%;box-sizing:border-box;justify-self:stretch;overflow:hidden;background:var(--surface-1)}
+.support-card .row{flex-wrap:wrap;row-gap:10px;width:100%}
+.support-card .sim{white-space:nowrap;flex:0 0 auto;margin-left:auto}
+.support-card .human-btn{width:100%;max-width:100%;box-sizing:border-box}
+.support-card .chat-log{background:transparent;max-width:100%;box-sizing:border-box}
+.support-card .chat-form{width:100%;box-sizing:border-box}
+/* Hero loop removed: no empty band above the wallet balance. */
+.w-hero{min-height:0}
+.w-hero>.w-hero-main{padding-top:0}
+/* Top bar: the longer brand name shrinks and truncates instead of covering the bell icon. */
+.brand{min-width:0;flex:1 1 auto}
+.brand-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.brand-name{font-size:15px;letter-spacing:.04em}.brand-sub{letter-spacing:.14em}}
+/* Premium primary action: gold, with dark text. Disabled state stays dimmed. */
+.btn-green,#page .btn-green{background:linear-gradient(180deg,#f3d27a,#c9a23a);color:#1a1406;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -12px rgba(212,175,55,.6)}
+.btn-green:hover:not(:disabled),#page .btn-green:hover:not(:disabled){filter:brightness(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 32px -12px rgba(212,175,55,.8)}
+/* Desktop: the sidebar already has Help & Support, so the floating button no longer covers the claim button. */
+@media (min-width:1100px){.fab-human{display:none}}
+/* Logos: the wordmark in the top bar and sign-in; the cube in the intro and the Mining Node. */
+.brand-logo{display:block;height:44px;width:auto;max-width:100%}
+.auth-logo{display:block;width:min(100%,300px);height:auto;margin:0 auto}
+.intro-wordmark-img{display:block;width:min(86%,360px);height:auto;margin:14px auto 0}
+.node-cube{display:block;width:62px;height:auto;margin:0 auto 6px;filter:drop-shadow(0 0 6px rgba(45,212,191,.55))}
+/* While mining, the cube blinks. Stopped mining keeps it still. Reduced-motion users see it still. */
+.node-ring.live .node-cube{animation:cubeBlink 1.6s ease-in-out infinite}
+@keyframes cubeBlink{0%,100%{opacity:1;filter:drop-shadow(0 0 8px rgba(45,212,191,.9))}50%{opacity:.35;filter:drop-shadow(0 0 1px rgba(45,212,191,.2))}}
+@media (prefers-reduced-motion:reduce){.node-ring.live .node-cube{animation:none}}
+/* Icon system: one tile style for navigation and cards. Tiles are the approved set (dark, glowing edge). */
+.sn .ic img,.bottomnav .ic img{display:block;width:28px;height:28px;border-radius:9px;object-fit:cover}
+.bottomnav .ic img{width:24px;height:24px;border-radius:7px}
+.tile{width:48px;height:48px;border-radius:14px}
+.empty .tile{width:68px;height:68px;border-radius:18px}
+</style>
+</head>
+<body>
+
+<!-- Welcome intro: logo first, then swipeable slides -->
+<div id="intro" class="intro hidden" role="dialog" aria-modal="true" aria-label="Welcome to PXS">
+  <button class="intro-skip" type="button" onclick="introDone()">Skip</button>
+  <div class="intro-splash" id="introSplash">
+    <div class="intro-logo"><img src="assets/pxs-node-cube.webp" alt="PXS cube logo" width="260" height="290"></div>
+    <img class="intro-wordmark-img" src="assets/pxs-wordmark.webp" alt="PXS Innovation Token" width="1040" height="344">
+  </div>
+  <div class="intro-slides" id="introSlides">
+    <section class="intro-slide"><h2>Mine PXS every hour</h2><p>Start a mining session. Your pre-launch reward balance grows while it runs, and you collect it when you stop.</p></section>
+    <section class="intro-slide"><h2>Claim daily rewards</h2><p>Come back every 24 hours to claim your daily PXS bonus.</p></section>
+    <section class="intro-slide"><h2>Invite friends</h2><p>Share your referral link. Referral rewards open once your friend verifies their email.</p></section>
+  </div>
+  <div class="intro-foot" id="introFoot">
+    <div class="intro-dots" id="introDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <button class="btn-green intro-cta" id="introNext" type="button" onclick="introNext()">Next</button>
+  </div>
+</div>
+<!-- Sign in / register -->
+<section id="auth" class="auth">
+  <div class="card auth-card">
+    <div class="auth-head">
+      <img class="auth-logo" src="assets/pxs-wordmark.webp" alt="PXS Innovation Token" width="1040" height="344">
+    </div>
+    <p class="card-tag">Secure &middot; Pre-launch &middot; For a Better Tomorrow</p>
+    <div class="seg" id="seg" role="tablist">
+      <button type="button" data-m="register" class="on" onclick="setMode('register')">Register</button>
+      <button type="button" data-m="login" onclick="setMode('login')">Log In</button>
+    </div>
+    <form id="authForm" novalidate>
+      <label class="field" id="wUser"><span class="flabel">Username</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><input id="fUser" name="username" autocomplete="username" placeholder="Username" aria-label="Username" maxlength="20"></label>
+      <label class="field" id="wEmail"><span class="flabel">Email address</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address"></label>
+      <label class="field" id="wPw"><span class="flabel">Password</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><input id="fPw" name="password" type="password" autocomplete="new-password" placeholder="Password" aria-label="Password"><button type="button" class="eye" aria-label="Show password" onclick="togglePw(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+      <label class="field" id="wConfirm"><span class="flabel">Confirm password</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><input id="fConfirm" name="confirm" type="password" autocomplete="new-password" placeholder="Confirm password" aria-label="Confirm password"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><button type="button" class="eye" aria-label="Show password" onclick="togglePw(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+      <label class="field" id="wRef"><span class="flabel">Referral code (optional)</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5 6-5s5.5 1.5 6 5M15 15c3 0 5 1.5 6 4"/></svg></span><input id="fRef" name="referral" placeholder="Referral code (optional)" aria-label="Referral code" maxlength="40"></label>
+      <button id="submitBtn" class="btn-green block" type="submit">Create Account</button>
+    </form>
+    <button id="forgotLink" class="link hidden" type="button" onclick="setMode('forgot')">Forgot password?</button>
+    <button id="backLink" class="link hidden" type="button" onclick="setMode('login')">← Back to log in</button>
+    <p id="footLine" class="foot"></p>
+  </div>
+</section>
+
+<!-- Signed-in app shell -->
+<div id="app" class="app hidden">
+  <button class="fab-human" type="button" onclick="openHumanSupport()" aria-label="Talk to a human administrator">TALK TO A HUMAN</button>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open menu" onclick="$('side').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="brand">
+      
+      <img class="brand-logo" src="assets/pxs-wordmark.webp" alt="PXS Innovation Token" width="1040" height="344">
+    </div>
+    <div class="tagline">Mine &middot; Earn &middot; Grow Together</div>
+    <div class="tools">
+      <span id="conn" class="pill"></span>
+      <button class="icon-btn" type="button" aria-label="Notifications" onclick="show('notifications')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></button>
+      <button id="avatar" class="avatar" type="button" aria-label="Open profile" onclick="show('profile')">A</button>
+    </div>
+  </header>
+
+  <aside id="side" class="side" aria-label="Main navigation">
+    <button class="sn" data-t="home" onclick="show('home')"><span class="ic"><img src="assets/icons/home.webp" alt="" width="28" height="28"></span>Home</button>
+    <button class="sn" data-t="mine" onclick="show('mine')"><span class="ic"><img src="assets/icons/mining.webp" alt="" width="28" height="28"></span>Mining</button>
+    <button class="sn" data-t="rewards" onclick="show('rewards')"><span class="ic"><img src="assets/icons/gift.webp" alt="" width="28" height="28"></span>Rewards</button>
+    <button class="sn" data-t="wallet" onclick="show('wallet')"><span class="ic"><img src="assets/icons/wallet.webp" alt="" width="28" height="28"></span>Wallet<span class="soon-tag">Soon</span></button>
+    <button class="sn" data-t="profile" onclick="show('profile')" hidden><span class="ic"><img src="assets/icons/profile.webp" alt="" width="28" height="28"></span>Profile</button>
+    <button class="sn" data-t="settings" onclick="show('settings')"><span class="ic"><img src="assets/icons/settings.webp" alt="" width="28" height="28"></span>Settings</button>
+    <button class="sn" data-t="whitepaper" onclick="show('whitepaper')"><span class="ic"><img src="assets/icons/whitepaper.webp" alt="" width="28" height="28"></span>Whitepaper</button>
+    <button class="sn" data-t="token" onclick="show('token')"><span class="ic"><img src="assets/icons/pxs-coin.webp" alt="" width="28" height="28"></span>PXS Token</button>
+    <button class="sn" data-t="miningstats" onclick="show('miningstats')"><span class="ic"><img src="assets/icons/hashrate-gauge.webp" alt="" width="28" height="28"></span>Mining Stats</button>
+    <button class="sn" data-t="referrals" onclick="show('referrals')"><span class="ic"><img src="assets/icons/network.webp" alt="" width="28" height="28"></span>Referrals</button>
+    <button class="sn" data-t="achievements" onclick="show('achievements')"><span class="ic"><img src="assets/icons/achievement.webp" alt="" width="28" height="28"></span>Achievements</button>
+    <button class="sn" data-t="transactions" onclick="show('transactions')"><span class="ic"><img src="assets/icons/history.webp" alt="" width="28" height="28"></span>Transactions</button>
+    <button class="sn" data-t="security" onclick="show('security')"><span class="ic"><img src="assets/icons/security.webp" alt="" width="28" height="28"></span>Security</button>
+    <button class="sn" data-t="community" onclick="show('community')"><span class="ic"><img src="assets/icons/community.webp" alt="" width="28" height="28"></span>Community</button>
+    <button class="sn" data-t="help" onclick="show('help')"><span class="ic"><img src="assets/icons/support.webp" alt="" width="28" height="28"></span>Help &amp; Support</button>
+    <div class="card green community">
+      <div class="big-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5 6-5s5.5 1.5 6 5M15 15c3 0 5 1.5 6 4"/></svg></div>
+      <b>PXS Community</b>
+      <span class="sub">Channels open at launch</span>
+    </div>
+  </aside>
+
+  <main id="page" aria-live="polite"></main>
+
+  <nav class="bottomnav" aria-label="Quick navigation">
+    <button data-t="home" onclick="show('home')"><span class="ic"><img src="assets/icons/home.webp" alt="" width="28" height="28"></span>Home</button>
+    <button data-t="mine" onclick="show('mine')"><span class="ic"><img src="assets/icons/mining.webp" alt="" width="28" height="28"></span>Mining</button>
+    <button data-t="rewards" onclick="show('rewards')"><span class="ic"><img src="assets/icons/gift.webp" alt="" width="28" height="28"></span>Rewards</button>
+    <button data-t="profile" onclick="show('profile')"><span class="ic"><img src="assets/icons/profile.webp" alt="" width="28" height="28"></span>Profile</button>
+    <button data-t="settings" onclick="show('settings')"><span class="ic"><img src="assets/icons/settings.webp" alt="" width="28" height="28"></span>Settings</button>
+  </nav>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const DAY_MS = 864e5;
+const S = { token: '', user: null, config: {}, tab: 'home', mode: 'register',
+            busy: false, pending: false, lastReady: null, resetToken: '' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const hours = u => (u.miningSince ? Math.min((Date.now() - u.miningSince) / 36e5, S.config.maxHours) : 0);
+const total = () => S.user.balance + hours(S.user) * S.config.rate;
+// The uncredited session amount only. It is never added to the balance until the user stops and collects.
+const pending = () => hours(S.user) * S.config.rate;
+const fmt3 = n => Number(n).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const hms = s => { s = Math.max(0, Math.floor(s)); return [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(v => String(v).padStart(2, '0')).join(':'); };
+const pctMined = () => (S.user.miningSince ? hours(S.user) / S.config.maxHours * 100 : 0);
+const timeLeftSec = () => (S.user.miningSince ? Math.max(0, (S.config.maxHours - hours(S.user)) * 3600) : 0);
+// Live countdown to pre-launch (00:00 UTC on the launch date)
+const countdownText = () => {
+  const s = Math.max(0, Math.floor((Date.parse(S.config.launchDate + 'T00:00:00Z') - Date.now()) / 1000));
+  const p = n => String(n).padStart(2, '0');
+  return `${Math.floor(s / 86400)}d ${p(Math.floor(s % 86400 / 3600))}h ${p(Math.floor(s % 3600 / 60))}m ${p(s % 60)}s`;
+};
+const fmtDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const refLink = () => `${location.origin}/?ref=${encodeURIComponent(S.user.referralCode || S.user.username)}`;
+// Daily bonus state: ready when 24h have passed since the last claim
+const dailyState = () => {
+  const left = S.user.lastDaily ? DAY_MS - (Date.now() - S.user.lastDaily) : 0;
+  return { ready: left <= 0, hoursLeft: Math.ceil(left / 36e5) };
+};
+
+// Icons used in cards
+const ICON = {
+  wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/></svg>'
+};
+
+// Form fields: wrapper (for show/hide and the check mark) and input
+const WRAP = { username: $('wUser'), email: $('wEmail'), password: $('wPw'), confirm: $('wConfirm'), referral: $('wRef') };
+const INPUT = { username: $('fUser'), email: $('fEmail'), password: $('fPw'), confirm: $('fConfirm'), referral: $('fRef') };
+
+// Which fields each mode shows, and which of those are required
+const MODES = {
+  register: { show: ['username', 'email', 'password', 'confirm', 'referral'], required: ['username', 'email', 'password', 'confirm'], submit: 'Create Account', seg: 'register' },
+  login:    { show: ['username', 'password'], required: ['username', 'password'], submit: 'Log In', seg: 'login' },
+  forgot:   { show: ['email'], required: ['email'], submit: 'Send reset link', seg: null },
+  reset:    { show: ['password', 'confirm'], required: ['password', 'confirm'], submit: 'Set new password', seg: null }
+};
+// Only these fields are sent for each mode (confirm is checked in the browser only)
+const BODY_FIELDS = { register: ['username', 'email', 'password', 'referral'], login: ['username', 'password'], forgot: ['email'], reset: ['password'] };
+
+// Live check marks
+const VALID = {
+  username: v => /^[a-z0-9_]{3,20}$/i.test(v),
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+  password: v => v.length >= 8,
+  confirm: v => v.length > 0 && v === INPUT.password.value
+};
+for (const k of ['username', 'email', 'password', 'confirm']) {
+  INPUT[k].addEventListener('input', () => {
+    WRAP[k].classList.toggle('ok', VALID[k](INPUT[k].value));
+    if (k === 'password') WRAP.confirm.classList.toggle('ok', VALID.confirm(INPUT.confirm.value));
+  });
+}
+
+function togglePw(btn) {
+  const input = btn.parentElement.querySelector('input');
+  const reveal = input.type === 'password';
+  input.type = reveal ? 'text' : 'password';
+  btn.innerHTML = reveal ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 6.7C3.9 8.5 2 12 2 12s3.5 6 10 6a9.8 9.8 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  btn.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+}
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.add('hidden'), 3200);
+}
+
+async function refreshSession() {
+  try {
+    const r = await fetch('/api/refresh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    if (!r.ok) return false;
+    const d = await r.json();
+    if (!d.token) return false;
+    S.token = d.token;
+    if (d.user) S.user = d.user;
+    return true;
+  } catch { return false; }
+}
+
+async function api(path, body, retried) {
+  let r;
+  try {
+    r = await fetch('/api' + path, {
+      method: body ? 'POST' : 'GET',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + S.token },
+      body: body ? JSON.stringify(body) : undefined
+    });
+  } catch {
+    throw new Error('Connection problem. Check your network and try again.');
+  }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    // Access token expired: renew once from the HttpOnly refresh cookie, then retry.
+    if (r.status === 401 && path !== '/logout' && path !== '/refresh' && !retried) {
+      if (await refreshSession()) return api(path, body, true);
+    }
+    // Still unauthorised after a failed renewal: return to the login screen.
+    if (r.status === 401 && S.user && path !== '/logout') { S.token = ''; S.user = null; location.reload(); }
+    const err = new Error(d.error || 'Request failed');
+    err.status = r.status;
+    throw err;
+  }
+  return d;
+}
+
+function setMode(m) {
+  S.mode = m;
+  const cfg = MODES[m];
+  document.querySelectorAll('.seg button').forEach(b => {
+    const on = b.dataset.m === cfg.seg;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on);
+  });
+  for (const name of Object.keys(INPUT)) {
+    const on = cfg.show.includes(name);
+    WRAP[name].classList.toggle('hidden', !on);
+    INPUT[name].required = on && cfg.required.includes(name);   // a required hidden field would block submit
+  }
+  $('fPw').minLength = (m === 'register' || m === 'reset') ? 8 : 0;   // login accepts any stored password
+  $('fPw').placeholder = m === 'reset' ? 'New password' : 'Password';
+  $('fConfirm').placeholder = m === 'reset' ? 'Confirm new password' : 'Confirm password';
+  $('fPw').autocomplete = m === 'login' ? 'current-password' : 'new-password';
+  $('submitBtn').textContent = cfg.submit;
+  $('seg').classList.toggle('hidden', !cfg.seg);
+  $('forgotLink').classList.toggle('hidden', m !== 'login');
+  $('backLink').classList.toggle('hidden', m !== 'forgot');
+  $('footLine').innerHTML = m === 'register'
+    ? 'Already have an account? <button type="button" class="link-inline" onclick="setMode(\'login\')">Log In</button>'
+    : m === 'login'
+      ? 'New here? <button type="button" class="link-inline" onclick="setMode(\'register\')">Register</button>'
+      : '';
+}
+
+function setBusy(on) {
+  S.busy = on;
+  $('submitBtn').disabled = on;
+}
+
+const pick = (f, keys) => Object.fromEntries(keys.map(k => [k, f[k] || '']));
+
+$('authForm').onsubmit = async e => {
+  e.preventDefault();
+  if (S.busy) return;
+  const f = Object.fromEntries(new FormData(e.target));
+  const m = S.mode;
+  if ((m === 'register' || m === 'reset') && f.password !== f.confirm) {
+    toast('Passwords do not match');
+    return;
+  }
+  setBusy(true);
+  try {
+    if (m === 'forgot') {
+      await api('/forgot', { email: f.email });
+      toast('If that email is registered, a reset link is on its way.');
+      setMode('login');
+      return;
+    }
+    if (m === 'reset') {
+      await api('/reset', { token: S.resetToken, password: f.password });
+      S.resetToken = '';
+      toast('Password updated. Please log in.');
+      setMode('login');
+      return;
+    }
+    const result = await api(m === 'register' ? '/register' : '/login', pick(f, BODY_FIELDS[m]));
+    if (result.pendingVerification) { toast(result.message || 'Check your email to verify your account.'); setMode('login'); return; }
+    start(result);
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    setBusy(false);
+  }
+};
+
+/* ----- Profile flag (avatar) ----- */
+const FLAG_CODES = ['PH', 'US', 'JP', 'ID', 'DE', 'FR', 'IT', 'IE', 'NG', 'AE'];
+const FLAG_NAME = { PH: 'Philippines', US: 'United States', JP: 'Japan', ID: 'Indonesia', DE: 'Germany', FR: 'France', IT: 'Italy', IE: 'Ireland', NG: 'Nigeria', AE: 'United Arab Emirates' };
+const FLAG_SVG = {
+  PH: '<rect width="36" height="12" fill="#0038A8"/><rect y="12" width="36" height="12" fill="#CE1126"/><polygon points="0,0 0,24 20,12" fill="#FFFFFF"/><circle cx="6.5" cy="12" r="3.2" fill="#FCD116"/><circle cx="4" cy="5.5" r="1.1" fill="#FCD116"/><circle cx="4" cy="18.5" r="1.1" fill="#FCD116"/><circle cx="12.5" cy="12" r="1.1" fill="#FCD116"/>',
+  US: '<rect y="0.000" width="36" height="1.846" fill="#B22234"/><rect y="1.846" width="36" height="1.846" fill="#FFFFFF"/><rect y="3.692" width="36" height="1.846" fill="#B22234"/><rect y="5.538" width="36" height="1.846" fill="#FFFFFF"/><rect y="7.385" width="36" height="1.846" fill="#B22234"/><rect y="9.231" width="36" height="1.846" fill="#FFFFFF"/><rect y="11.077" width="36" height="1.846" fill="#B22234"/><rect y="12.923" width="36" height="1.846" fill="#FFFFFF"/><rect y="14.769" width="36" height="1.846" fill="#B22234"/><rect y="16.615" width="36" height="1.846" fill="#FFFFFF"/><rect y="18.462" width="36" height="1.846" fill="#B22234"/><rect y="20.308" width="36" height="1.846" fill="#FFFFFF"/><rect y="22.154" width="36" height="1.846" fill="#B22234"/><rect width="16" height="12.9" fill="#3C3B6E"/><circle cx="2" cy="2.5" r="0.6" fill="#FFFFFF"/><circle cx="2" cy="6" r="0.6" fill="#FFFFFF"/><circle cx="2" cy="9.5" r="0.6" fill="#FFFFFF"/><circle cx="2" cy="12" r="0.6" fill="#FFFFFF"/><circle cx="5" cy="2.5" r="0.6" fill="#FFFFFF"/><circle cx="5" cy="6" r="0.6" fill="#FFFFFF"/><circle cx="5" cy="9.5" r="0.6" fill="#FFFFFF"/><circle cx="5" cy="12" r="0.6" fill="#FFFFFF"/><circle cx="8" cy="2.5" r="0.6" fill="#FFFFFF"/><circle cx="8" cy="6" r="0.6" fill="#FFFFFF"/><circle cx="8" cy="9.5" r="0.6" fill="#FFFFFF"/><circle cx="8" cy="12" r="0.6" fill="#FFFFFF"/><circle cx="11" cy="2.5" r="0.6" fill="#FFFFFF"/><circle cx="11" cy="6" r="0.6" fill="#FFFFFF"/><circle cx="11" cy="9.5" r="0.6" fill="#FFFFFF"/><circle cx="11" cy="12" r="0.6" fill="#FFFFFF"/><circle cx="14" cy="2.5" r="0.6" fill="#FFFFFF"/><circle cx="14" cy="6" r="0.6" fill="#FFFFFF"/><circle cx="14" cy="9.5" r="0.6" fill="#FFFFFF"/><circle cx="14" cy="12" r="0.6" fill="#FFFFFF"/>',
+  JP: '<rect width="36" height="24" fill="#FFFFFF"/><circle cx="18" cy="12" r="6.5" fill="#BC002D"/>',
+  ID: '<rect width="36" height="12" fill="#CE1126"/><rect y="12" width="36" height="12" fill="#FFFFFF"/>',
+  DE: '<rect width="36" height="8" fill="#000000"/><rect y="8" width="36" height="8" fill="#DD0000"/><rect y="16" width="36" height="8" fill="#FFCE00"/>',
+  FR: '<rect width="12" height="24" fill="#002395"/><rect x="12" width="12" height="24" fill="#FFFFFF"/><rect x="24" width="12" height="24" fill="#ED2939"/>',
+  IT: '<rect width="12" height="24" fill="#009246"/><rect x="12" width="12" height="24" fill="#FFFFFF"/><rect x="24" width="12" height="24" fill="#CE2B37"/>',
+  IE: '<rect width="12" height="24" fill="#169B62"/><rect x="12" width="12" height="24" fill="#FFFFFF"/><rect x="24" width="12" height="24" fill="#FF883E"/>',
+  NG: '<rect width="12" height="24" fill="#008751"/><rect x="12" width="12" height="24" fill="#FFFFFF"/><rect x="24" width="12" height="24" fill="#008751"/>',
+  AE: '<rect width="36" height="8" fill="#00732F"/><rect y="8" width="36" height="8" fill="#FFFFFF"/><rect y="16" width="36" height="8" fill="#000000"/><rect width="9" height="24" fill="#FF0000"/>'
+};
+const flagSvg = c => (FLAG_SVG[c] ? `<svg viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${FLAG_NAME[c]}">${FLAG_SVG[c]}</svg>` : '');
+// The flag is stored on the account (user_settings) and comes back with the signed-in user.
+const getFlag = () => (S.user && S.user.flagCode) || '';
+function renderAvatar() {
+  const av = $('avatar');
+  if (!av || !S.user) return;
+  const code = getFlag();
+  if (code && FLAG_SVG[code]) {
+    av.innerHTML = flagSvg(code);
+    av.classList.add('flagged');
+    av.setAttribute('aria-label', 'Profile flag: ' + FLAG_NAME[code]);
+  } else {
+    av.classList.remove('flagged');
+    av.textContent = S.user.username.charAt(0).toUpperCase();
+    av.setAttribute('aria-label', 'Open profile');
+  }
+}
+async function setFlag(code) {
+  try {
+    await api('/settings', { flagCode: code || '' });
+    S.user.flagCode = code || '';
+    renderAvatar();
+    show('profile');
+  } catch (e) { toast(e.message); }
+}
+const flagOptions = () => ['', ...FLAG_CODES].map(c => {
+  const on = getFlag() === c;
+  const label = c ? FLAG_NAME[c] : 'Initial only';
+  const pic = c ? flagSvg(c) : `<span class="flag-init">${esc((S.user && S.user.username || '?').charAt(0).toUpperCase())}</span>`;
+  return `<button type="button" class="flag-opt${on ? ' on' : ''}" role="radio" aria-checked="${on}" onclick="setFlag('${c}')">${pic}<span>${label}</span></button>`;
+}).join('');
+/* ----- Live support: free automated helper + human handover ----- */
+const CHAT = { timer: null };
+const chatEl = id => document.getElementById(id);
+function chatShell() {
+  return `<section class="card support-card" id="supportCard">
+    <div class="row"><span class="head"><img class="tile-s" src="assets/icons/notifications.webp" alt=""><span class="label">PXS support</span></span><span class="sim">Automated helper</span></div>
+    <p class="sub">The automated helper gives rule-based answers from a fixed list. It is not generative AI and costs nothing to use.</p>
+    <button class="btn-blue human-btn" type="button" onclick="requestHuman()">TALK TO A HUMAN</button>
+    <div class="chat-status" id="chatStatus" role="status" aria-live="polite">Loading…</div>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="chat-options" id="chatOptions"></div>
+    <div class="chat-cats" id="chatCats"></div>
+    <form class="chat-form" onsubmit="sendChat(event)">
+      <input id="chatInput" maxlength="1000" placeholder="Type your question" aria-label="Type your question">
+      <label class="btn-blue chat-attach" title="Attach a PNG, JPEG or PDF (2 MB max)">Attach<input id="chatFile" type="file" accept="image/png,image/jpeg,application/pdf" hidden onchange="attachChat(this)"></label>
+      <button class="btn-green" type="submit">Send</button>
+    </form>
+    <p class="sub chat-note" id="chatNote"></p>
+    <div class="chat-attachments" id="chatAttachments" aria-live="polite"></div>
+  </section>`;
+}
+function appendBubble(log, who, text) {
+  const div = document.createElement('div');
+  div.className = 'bubble ' + who;
+  const tag = document.createElement('small');
+  tag.textContent = who === 'user' ? 'You' : (who === 'admin' ? 'PXS support' : 'Automated helper');
+  const body = document.createElement('div');
+  body.textContent = text;   // textContent only: user and admin text is never parsed as HTML
+  div.append(tag, body);
+  log.append(div);
+}
+function renderChat(st) {
+  const log = chatEl('chatLog'); if (!log) return;
+  log.replaceChildren();
+  const msgs = st.messages || [];
+  if (!msgs.length) appendBubble(log, 'bot', "Hi! I'm the PXS automated helper. Tap a question below, type your own, or tap TALK TO A HUMAN.");
+  msgs.forEach(m => appendBubble(log, m.sender === 'user' ? 'user' : (m.sender === 'admin' ? 'admin' : 'bot'), m.body));
+  log.scrollTop = log.scrollHeight;
+  const c = st.conversation;
+  const labels = { bot: 'Automated helper', waiting: 'Waiting for an administrator', assigned: 'Assigned to an administrator', resolved: 'Closed' };
+  chatEl('chatStatus').textContent = 'Status: ' + (c ? (labels[c.status] || c.status) : 'Automated helper');
+  // Buttons for the last message only, so old options never linger
+  const last = msgs[msgs.length - 1];
+  const opts = chatEl('chatOptions'); opts.replaceChildren();
+  const addBtn = (label, fn, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.onclick = fn; opts.append(b); };
+  if (last && last.sender === 'bot' && last.kind === 'unknown') {
+    addBtn('Try another question', () => chatEl('chatInput').focus(), 'btn-blue');
+    addBtn('Talk to a human administrator', requestHuman, 'btn-green');
+  } else if (last && last.sender === 'bot' && last.kind === 'handover') {
+    addBtn('Talk to a human administrator', requestHuman, 'btn-green');
+  }
+  const cats = chatEl('chatCats'); cats.replaceChildren();
+  (st.categories || []).forEach(cat => {
+    const group = document.createElement('div'); group.className = 'chat-cat';
+    const title = document.createElement('div'); title.className = 'label'; title.textContent = cat.name;
+    group.append(title);
+    cat.questions.forEach(q => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+      b.textContent = q; b.onclick = () => sendQuick(q); group.append(b);
+    });
+    cats.append(group);
+  });
+}
+async function chatRequest(path, body) {
+  chatEl('chatNote').textContent = '';
+  try { renderChat(await api(path, body)); }
+  catch (e) { chatEl('chatNote').textContent = e.message || 'Something went wrong. Please try again.'; }
+}
+function sendQuick(text) { return chatRequest('/support/message', { text }); }
+function sendChat(e) {
+  e.preventDefault();
+  const input = chatEl('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  return chatRequest('/support/message', { text });
+}
+// Attachments are checked on the server (type, bytes, size, rate). The file is kept privately and removed 7 days after the ticket is resolved.
+async function attachChat(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  chatEl('chatNote').textContent = '';
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { chatEl('chatNote').textContent = 'That file is larger than 2 MB.'; return; }
+  try {
+    const dataBase64 = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',')[1] || '');
+      r.onerror = () => reject(new Error('Could not read that file.'));
+      r.readAsDataURL(file);
+    });
+    const d = await api('/support/attachments', { fileName: file.name, mimeType: file.type, dataBase64 });
+    chatEl('chatNote').textContent = 'Attached ' + d.attachment.fileName + '. Only support staff can open it.';
+    await loadUserAttachments();
+  } catch (e) { chatEl('chatNote').textContent = e.message || 'Upload failed. Please try again.'; }
+}
+async function loadUserAttachments() {
+  const box = chatEl('chatAttachments');
+  if (!box) return;
+  try {
+    const d = await api('/support/attachments');
+    box.replaceChildren();
+    if (!d.attachments.length) return;
+    const heading = document.createElement('p');
+    heading.className = 'sub';
+    heading.textContent = 'Your attachments (only support staff can open the files):';
+    box.append(heading);
+    d.attachments.forEach(a => {
+      const row = document.createElement('div');
+      row.className = 'row chat-attachment-row';
+      const label = document.createElement('span');
+      label.textContent = a.fileName + ' · ' + Math.max(1, Math.round(a.sizeBytes / 1024)) + ' KB';
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn-blue';
+      if (a.deletionRequested) {
+        label.textContent += ' · deletion requested; cleanup pending';
+        del.textContent = 'Deletion requested';
+        del.disabled = true;
+        del.setAttribute('aria-label', 'Deletion requested; cleanup is pending');
+      } else {
+        del.textContent = 'Request deletion';
+        del.addEventListener('click', () => requestAttachmentDeletion(a.id));
+      }
+      if (a.deleteAfter && !a.deletionRequested) {
+        label.textContent += ' · scheduled for deletion ' + fmt(a.deleteAfter);
+      }
+      row.append(label, del);
+      box.append(row);
+    });
+  } catch { /* Keep the chat usable if the metadata list is temporarily unavailable. */ }
+}
+async function requestAttachmentDeletion(id) {
+  try {
+    const d = await api('/support/attachments/' + id + '/delete', {});
+    chatEl('chatNote').textContent = d.note || 'Deletion requested.';
+    await loadUserAttachments();
+  } catch (e) { chatEl('chatNote').textContent = e.message || 'Could not request deletion.'; }
+}
+function requestHuman() { return chatRequest('/support/human', {}); }
+async function loadChat() {
+  if (!chatEl('supportCard')) return;
+  try {
+    renderChat(await api('/support/state'));
+    api('/support/read', {}).catch(() => {});
+    await loadUserAttachments();
+  } catch (e) {
+    chatEl('chatStatus').textContent = 'Live support is unavailable right now.';
+    chatEl('chatNote').textContent = e.message || '';
+  }
+  if (!CHAT.timer) CHAT.timer = setInterval(pollChat, 5000);
+}
+async function pollChat() {
+  if (!chatEl('supportCard')) { clearInterval(CHAT.timer); CHAT.timer = null; return; }
+  try { renderChat(await api('/support/state')); } catch (e) { /* keep the last view */ }
+}
+function openHumanSupport() {
+  show('help');
+  setTimeout(() => { const c = chatEl('supportCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+}
+/* ----- Wallet dashboard (Home) ----- */
+let WALLET = null, homeTimer = null;
+const setText = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+const lockedAction = () => { setText('wExplain', 'This feature is not available yet. Stay tuned for the official PXS launch announcement.'); };
+const launchLabel = () => new Date(S.config.launchDate + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const SOURCE_COLOURS = { mining: '#2dd4bf', daily: '#38d6ff', referral: '#a78bfa', other: '#ffc86b' };
+async function loadHome() {
+  if (!document.getElementById('wAvail')) return;
+  try { WALLET = await api('/wallet'); }
+  catch (e) { WALLET = null; setText('wExplain', e.message || 'Wallet data is unavailable right now.'); }
+  renderWallet();
+  if (!homeTimer) homeTimer = setInterval(tickHome, 1000);
+  tickHome();
+}
+function renderWallet() {
+  const w = WALLET, u = S.user || {};
+  const f = n => fmt3(n);
+  setText('wLaunch', launchLabel()); setText('wLaunch2', launchLabel());
+  setText('wAvail', w ? f(w.available) : '—');
+  setText('wEarned', w ? f(w.totalEarned) : '—');
+  setText('oAvail', w ? f(w.available) + ' PXS' : '—');
+  setText('oPending', w ? f(w.pending) + ' PXS' : '—');
+  setText('oTotal', w ? f(w.totalEarned) + ' PXS' : '—');
+  setText('secEmail', u.emailVerified ? 'Verified' : 'Not verified');
+  setText('dAmt', S.config.dailyBonus);
+  const total = w ? w.totalEarned : 0;
+  const sources = [['mining', 'Mining rewards'], ['daily', 'Daily rewards'], ['referral', 'Referral rewards'], ['other', 'Other']];
+  const legend = document.getElementById('legend');
+  if (legend) {
+    legend.replaceChildren(...sources.map(([k, label]) => {
+      const amt = w ? w.bySource[k] : 0;
+      const pct = total > 0 ? Math.round(amt / total * 100) : 0;
+      const li = document.createElement('li');
+      const dot = document.createElement('i'); dot.style.background = SOURCE_COLOURS[k];
+      const name = document.createElement('span'); name.textContent = label;
+      const val = document.createElement('b'); val.textContent = total > 0 ? pct + '%' : '—';
+      li.append(dot, name, val);
+      return li;
+    }));
+  }
+  const donut = document.getElementById('donut');
+  if (donut) {
+    if (total > 0) {
+      let at = 0; const parts = sources.map(([k]) => {
+        const share = (w.bySource[k] / total) * 100; const s = at, e = at + share; at = e;
+        return `${SOURCE_COLOURS[k]} ${s.toFixed(2)}% ${e.toFixed(2)}%`;
+      });
+      donut.style.background = `conic-gradient(${parts.join(',')})`;
+    } else {
+      donut.style.background = 'rgba(255,255,255,.08)';
+    }
+  }
+  const body = document.getElementById('txBody');
+  const rows = w ? w.recent : [];
+  if (body) body.replaceChildren(...rows.map(t => {
+    const tr = document.createElement('tr');
+    const cells = [
+      new Date(t.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+      t.type, '+' + f(t.amount) + ' PXS', t.status, t.reference
+    ];
+    cells.forEach(text => { const td = document.createElement('td'); td.textContent = text; tr.append(td); });
+    return tr;
+  }));
+  setText('txEmpty', w && rows.length === 0 ? 'No recorded transactions yet. Rewards appear here once they are credited.' : (w ? '' : 'Transactions are unavailable right now.'));
+  setText('mTotal', w ? f(w.bySource.mining) : '—');
+}
+// Same recorded rows as the Home screen, loaded from the server. Nothing is invented here.
+async function loadTransactions() {
+  const body = document.getElementById('txBody');
+  if (!body) return;
+  try {
+    const w = await api('/wallet');
+    const rows = w.recent || [];
+    body.replaceChildren(...rows.map(t => {
+      const tr = document.createElement('tr');
+      const cells = [
+        new Date(t.createdAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        t.type, '+' + fmt3(t.amount) + ' PXS', t.status, t.reference
+      ];
+      cells.forEach(text => { const td = document.createElement('td'); td.textContent = text; tr.append(td); });
+      return tr;
+    }));
+    setText('txEmpty', rows.length ? '' : 'No recorded transactions yet. Rewards appear here once they are credited.');
+  } catch (e) {
+    setText('txEmpty', 'Transactions are unavailable right now.');
+  }
+}
+function tickHome() {
+  if (!document.getElementById('wAvail')) { clearInterval(homeTimer); homeTimer = null; return; }
+  const u = S.user || {};
+  const now = Date.now();
+  const maxMs = S.config.maxHours * 3600e3;
+  const pctElapsed = u.miningSince ? Math.min(100, Math.max(0, (now - u.miningSince) / maxMs * 100)) : 0;
+  if (u.miningSince) {
+    const endMs = u.miningEndsAt || (u.miningSince + maxMs);
+    const left = (endMs - now) / 1000;
+    setText('mStatus', 'Live'); document.getElementById('mStatus').className = 'pill';
+    setText('mNext', left > 0 ? hms(left) : 'Ready to collect');
+  } else {
+    setText('mStatus', 'Idle'); document.getElementById('mStatus').className = 'pill off';
+    setText('mNext', 'Start mining to earn');
+  }
+  setText('mPct', Math.round(pctElapsed) + '%');
+  document.getElementById('mBar').style.setProperty('--p', pctElapsed + '%');
+  const nextDailyMs = (u.lastDaily || 0) + 86400e3;
+  const ready = !u.lastDaily || now >= nextDailyMs;
+  setText('dState', ready ? 'Available' : 'Not yet');
+  setText('dNext', ready ? 'Claim available now' : 'Next claim in ' + hms((nextDailyMs - now) / 1000));
+  const btn = document.getElementById('dBtn');
+  if (btn) {
+    btn.disabled = !ready || !!S.pending;
+    btn.textContent = ready ? 'Claim Now' : 'Claim in ' + hms((nextDailyMs - now) / 1000);
+  }
+}
+function start(d) {
+  S.token = d.token || S.token;
+  S.user = d.user; S.config = d.config;
+  renderAvatar();
+  if (d.user && d.user.rewardsAvailable === false) setTimeout(() => toast('Rewards are temporarily unavailable. Your balance may not be current.'), 800);
+  $('auth').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  show('home');
+}
+
+// Auth tokens are held in memory and renewed from the HttpOnly refresh cookie.
+// Remove the legacy 'pxs' token that earlier builds saved in localStorage. Other keys are left alone.
+function clearLegacyToken() {
+  try { localStorage.removeItem('pxs'); } catch (e) { /* storage unavailable */ }
+}
+clearLegacyToken();
+
+async function logout() {
+  try { if (S.token) await api('/logout', {}); } catch { /* clear locally anyway */ }
+  S.token = ''; S.user = null;
+  clearLegacyToken();
+  location.reload();
+}
+
+async function resendVerify() {
+  try {
+    await api('/resend-verification', {});
+    toast('Verification email sent');
+  } catch (e) { toast(e.message); }
+}
+
+// Hero video: created once and moved into the hero slot on every render, so it does not restart
+let heroVideo = null;
+function getHeroVideo() {
+  if (heroVideo) return heroVideo;
+  const v = document.createElement('video');
+  v.poster = 'assets/hero-poster.jpg';
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+  v.setAttribute('aria-hidden', 'true');
+  v.setAttribute('disablepictureinpicture', '');
+  heroVideo = v;
+  return v;
+}
+
+function show(tab) {
+  S.tab = tab;
+  $('side').classList.remove('open');
+  document.querySelectorAll('[data-t]').forEach(b => {
+    const on = b.dataset.t === tab;
+    b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  const banner = S.user && !S.user.emailVerified ? `
+    <section class="card note-row">
+      <span>Verify your email to unlock referral rewards.</span>
+      <button class="btn-blue" onclick="resendVerify()">Resend email</button>
+    </section>` : '';
+  const video = getHeroVideo();
+  $('page').innerHTML = banner + VIEWS[tab]();
+  if (tab === 'help') loadChat();
+  if (tab === 'home' || tab === 'profile') loadHome();
+  if (tab === 'profile') setTimeout(() => document.getElementById('profileSection')?.scrollIntoView({ block: 'start' }), 0);
+  if (tab === 'transactions') loadTransactions();
+  document.body.classList.toggle('help-tab', tab === 'help');
+  const slot = null; // hero loop removed
+  if (slot) {
+    slot.appendChild(video);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+  } else {
+    video.pause();
+  }
+  $('side').classList.remove('open');
+  tick();
+}
+
+function netPill() {
+  const el = $('conn');
+  if (!el) return;
+  const on = navigator.onLine;
+  el.className = 'pill' + (on ? '' : ' off');
+  el.innerHTML = `<i class="dot"></i>${on ? 'Connected' : 'Offline'}`;
+}
+addEventListener('online', netPill);
+addEventListener('offline', netPill);
+
+// Live values, refreshed every second without re-rendering the page
+function tick() {
+  if (!S.user) return;
+  const set = (id, fn) => { const el = $(id); if (el) fn(el); };
+  set('live', el => { el.textContent = fmt3(pending()); });
+  set('arc', el => { el.style.strokeDashoffset = 2 * Math.PI * 52 * (1 - hours(S.user) / S.config.maxHours); });
+  set('pct', el => { el.textContent = Math.floor(pctMined()) + '%'; });
+  set('left', el => { el.textContent = S.user.miningSince ? hms(timeLeftSec()) : '--:--:--'; });
+  set('cd', el => { el.textContent = countdownText(); });
+  // Re-render once the daily bonus becomes ready, so the button enables without a reload.
+  // Record the state before re-rendering: show() calls tick() again, and without this the loop never ends.
+  const ready = dailyState().ready;
+  if (['home', 'rewards'].includes(S.tab) && ready !== S.lastReady) {
+    S.lastReady = ready;
+    show(S.tab);
+  }
+}
+setInterval(tick, 1000);
+
+// Sample data for panels the backend does not provide yet. Every such panel is labelled "Simulated".
+const SIM = { series: Array.from({ length: 28 }, () => 40), hash: 0, lines: [], sys: { cpu: 0, mem: 0 }, spark: Array.from({ length: 18 }, () => 30) };
+const hex = n => Array.from({ length: n }, () => '0123456789abcdef'[Math.random() * 16 | 0]).join('');
+const hexLine = () => { const h = '0000' + hex(60); return `<span>${h.slice(0, 22)}…${h.slice(-6)}</span><b>${(Math.random()*90+10|0)} H</b>`; };
+SIM.lines = [hexLine(), hexLine(), hexLine()];
+
+function chartHTML() {
+  const on = !!S.user && !!S.user.miningSince;
+  const v = SIM.series, w = 300, h = 100, step = w / (v.length - 1);
+  const bars = v.map((y, i) => {
+    const bh = Math.max(4, y / 100 * h * 0.85);
+    return `<rect x="${(i * step - 4).toFixed(1)}" y="${(h - bh).toFixed(1)}" width="8" height="${bh.toFixed(1)}" rx="2"/>`;
+  }).join('');
+  const pts = v.map((y, i) => `${(i * step).toFixed(1)},${(h - Math.max(4, y / 100 * h * 0.85) - 2).toFixed(1)}`).join(' ');
+  const last = v[v.length - 1];
+  const cx = w, cy = h - Math.max(4, last / 100 * h * 0.85) - 2;
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Simulated hash rate chart${on ? '' : ', not mining'}">${bars}<polyline points="${pts}"/><circle cx="${cx}" cy="${cy}" r="3.5"/></svg>`;
+}
+
+function simTick() {
+  if (!S.user) return;
+  const on = !!S.user.miningSince;
+  // Hash power and chart move only while mining; they rest at zero otherwise
+  if (on) {
+    SIM.series.shift();
+    const prev = SIM.series[SIM.series.length - 1];
+    SIM.series.push(Math.min(96, Math.max(30, prev + (Math.random() * 22 - 11))));
+    SIM.hash = 60 + Math.random() * 18;
+    SIM.sys = { cpu: 60 + Math.random() * 20 | 0, mem: 48 + Math.random() * 12 | 0 };
+  } else {
+    SIM.hash = 0;
+    SIM.sys = { cpu: 0, mem: 0 };
+  }
+  const set = (id, fn) => { const el = document.getElementById(id); if (el) fn(el); };
+  set('chart', el => { el.innerHTML = chartHTML(); });
+  set('hashv', el => { el.textContent = SIM.hash.toFixed(1); });
+  set('hashh', el => { el.textContent = Math.round(SIM.hash * 1000).toLocaleString('en-US'); });
+  if (on) { SIM.lines.shift(); SIM.lines.push(hexLine()); }
+  for (let i = 0; i < 3; i++) set('ln' + i, el => { el.innerHTML = SIM.lines[i]; });
+  SIM.spark.shift(); SIM.spark.push(on ? 20 + Math.random() * 80 : 6);
+  set('spark', el => { el.innerHTML = SIM.spark.map(y => `<i style="--h:${y}%"></i>`).join(''); });
+  set('cpu', el => { el.textContent = SIM.sys.cpu + '%'; });
+  set('cpubar', el => { el.style.width = SIM.sys.cpu + '%'; });
+  set('mem', el => { el.textContent = SIM.sys.mem + '%'; });
+  set('membar', el => { el.style.width = SIM.sys.mem + '%'; });
+}
+setInterval(simTick, 1200);
+
+const VIEWS = {
+  home: () => `
+    <section class="card w-hero">
+      <div class="w-hero-main">
+        <div class="label">My Wallet</div>
+        <p class="sub w-sub">Pre-launch reward balance</p>
+        <div class="w-balance"><span id="wAvail">—</span><span class="w-unit">PXS</span></div>
+        <p class="sub">Total earned <b id="wEarned">—</b> PXS</p>
+      </div>
+      <div class="w-hero-side">
+        <div class="label">Available on</div>
+        <div class="w-date" id="wLaunch">—</div>
+      </div>
+      <p class="w-disclaimer">Pre-launch rewards are reward points inside this app. They are not issued tokens and have no guaranteed cash value.</p>
+    </section>
+    <div class="w-actions" role="group" aria-label="Wallet actions">
+      <button class="w-action" type="button" onclick="lockedAction()" aria-label="Send, locked, coming soon"><svg class="w-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg><span class="w-name">Send</span><svg class="w-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="w-soon">Coming Soon</span></button><button class="w-action" type="button" onclick="lockedAction()" aria-label="Receive, locked, coming soon"><svg class="w-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg><span class="w-name">Receive</span><svg class="w-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="w-soon">Coming Soon</span></button><button class="w-action" type="button" onclick="lockedAction()" aria-label="Swap, locked, coming soon"><svg class="w-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span class="w-name">Swap</span><svg class="w-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="w-soon">Coming Soon</span></button><button class="w-action" type="button" onclick="lockedAction()" aria-label="Stake, locked, coming soon"><svg class="w-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg><span class="w-name">Stake</span><svg class="w-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="w-soon">Coming Soon</span></button>
+    </div>
+    <p class="w-explain" id="wExplain" role="status" aria-live="polite"></p>
+    <section class="card w-announce">
+      <div class="label">PXS Features Coming Soon</div>
+      <p class="sub">Wallet transfers, swap and staking are not available yet. Stay tuned for the official PXS launch announcement.</p>
+    </section>
+    <div class="w-grid">
+      <section class="card">
+        <div class="row"><span class="label">Mining overview</span><span class="pill off" id="mStatus">Idle</span></div>
+        <div class="w-two"><div class="w-ring" id="mBar"><div class="w-ring-c"><b id="mPct">0%</b><small>Progress</small></div></div>
+          <div><div class="sub">Next claim</div><div class="w-count" id="mNext">—</div><div class="sub">Mining total <b id="mTotal">—</b> PXS</div></div></div>
+        <button class="btn-blue w-full" type="button" onclick="show('mining')">View Mining Details</button>
+      </section>
+      <section class="card">
+        <div class="row"><span class="label">Daily rewards</span><span class="pill" id="dState">—</span></div>
+        <div class="w-two"><div><div class="sub">Claim amount</div><div class="w-amount"><span id="dAmt">—</span> PXS</div><div class="sub">Once every 24 hours</div></div>
+          <div><div class="sub" id="dNext">—</div></div></div>
+        <button class="btn-green w-full" id="dBtn" type="button" onclick="claimDaily()" disabled>Claim Now</button>
+      </section>
+      <section class="card">
+        <div class="label">Wallet overview</div>
+        <div class="w-kv"><span class="sub">Available</span><b id="oAvail">—</b></div>
+        <div class="w-kv"><span class="sub">Pending rewards</span><b id="oPending">—</b></div>
+        <div class="w-kv"><span class="sub">Total earned</span><b id="oTotal">—</b></div>
+      </section>
+      <section class="card">
+        <div class="label">Balance by source</div>
+        <div class="w-two"><div class="w-donut" id="donut" aria-hidden="true"></div>
+          <ul class="w-legend" id="legend"></ul></div>
+      </section>
+    </div>
+    <section class="card">
+      <div class="row"><span class="label">Recent transactions</span></div>
+      <div class="w-tx-wrap"><table class="w-tx"><thead><tr><th>Date and time</th><th>Type</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead><tbody id="txBody"></tbody></table></div>
+      <p class="sub" id="txEmpty"></p>
+    </section>
+    <section class="card w-launchcard">
+      <div><div class="label">PXS Launch Date</div><div class="w-date" id="wLaunch2">—</div></div>
+      <p class="sub">Wallet functions will be announced officially. Nothing is available before the launch announcement.</p>
+    </section>
+    <section class="card">
+      <div class="label">Security status</div>
+      <div class="w-kv"><span class="sub">Email verification</span><b id="secEmail">—</b></div>
+      <div class="w-kv"><span class="sub">Two-factor sign-in</span><b>Not set up</b></div>
+      <div class="w-kv"><span class="sub">Wallet connection</span><b>No wallet connected</b></div>
+    </section>
+  `,
+
+  mine: () => {
+    const on = !!S.user.miningSince;
+    const arc = 326.7 * (1 - pctMined() / 100);
+    return `
+    <h1 class="page-title">Mining</h1>
+    <div class="mine-grid">
+      <section class="card m-node">
+        <div class="node-head">
+          <div>
+            <div class="label">Mining Node</div>
+            <div class="sub">${S.config.rate} PXS per hour · collects up to ${S.config.maxHours} hours</div>
+          </div>
+          <span class="pill ${on ? '' : 'off'}"><i class="dot"></i>${on ? 'LIVE' : 'IDLE'}</span>
+        </div>
+        <div class="node-body">
+          <div class="node-ring${on ? ' live' : ''}">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="bg" cx="60" cy="60" r="52"/>
+              <circle id="arc" class="fg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="${arc}" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="node-ring-c"><img class="node-cube" src="assets/pxs-node-cube.webp" alt="" width="260" height="290"><b id="pct">${Math.floor(pctMined())}%</b><small>Mining progress</small></div>
+          </div>
+          <div class="node-readout">
+            <div class="label">Pending this session</div>
+            <div class="big"><span id="live">${fmt3(pending())}</span><span class="unit"> PXS</span></div>
+            <div class="sub">${on ? 'Not credited yet. Stop & collect to add it to your balance.' : 'Ready to start.'}</div>
+            <div class="node-hash"><span class="label">Hash rate</span><b id="hashv">${on ? SIM.hash.toFixed(1) : '0.0'}</b><small>KH/s</small><span class="sim">Simulated</span></div>
+          </div>
+        </div>
+        <div class="node-actions">
+          <button class="btn-green" type="button" onclick="toggleMine()">${on ? 'Stop &amp; Collect' : 'Start Mining'}</button>
+          <button class="btn-blue" type="button" disabled title="Coming soon">Boost Mining <span class="sim">Soon</span></button>
+        </div>
+      </section>
+
+      <section class="card m-time">
+        <div class="head"><img class="tile-s" src="assets/icons/history.webp" alt=""><span class="label">Time remaining</span></div>
+        <div class="clock" id="left">${on ? hms(timeLeftSec()) : '--:--:--'}</div>
+        <p class="sub">Collection stops automatically at ${S.config.maxHours} hours.</p>
+      </section>
+
+      <section class="card m-metrics">
+        <div class="item"><span class="sub">Reward rate</span><b>${S.config.rate} PXS / hour</b></div>
+        <div class="item"><span class="sub">Session cap</span><b>${S.config.maxHours} hours</b></div>
+        <div class="item"><span class="sub">Maximum per session</span><b>${S.config.rate * S.config.maxHours} PXS</b></div>
+      </section>
+
+      <section class="card m-chart">
+        <div class="row"><span class="head"><img class="tile-s" src="assets/icons/hashrate-gauge.webp" alt=""><span class="label">Hash rate</span></span><span class="sim">Simulated</span></div>
+        <div class="chart" id="chart">${chartHTML()}</div>
+      </section>
+
+      <section class="card m-sys">
+        <div class="row"><span class="head"><img class="tile-s" src="assets/icons/node-chip.webp" alt=""><span class="label">System Usage</span></span><span class="sim">Simulated</span></div>
+        <div class="row2"><span class="sub">CPU</span><b id="cpu">${on ? SIM.sys.cpu + '%' : '0%'}</b></div>
+        <div class="sysbar"><i id="cpubar" style="width:${on ? SIM.sys.cpu : 0}%"></i></div>
+        <div class="row2"><span class="sub">Memory</span><b id="mem">${on ? SIM.sys.mem + '%' : '0%'}</b></div>
+        <div class="sysbar"><i id="membar" style="width:${on ? SIM.sys.mem : 0}%"></i></div>
+      </section>
+
+      <section class="card m-stream">
+        <div class="row"><span class="head"><img class="tile-s" src="assets/icons/mining.webp" alt=""><span class="label">Live Hash Stream</span></span><span class="sim">Simulated</span></div>
+        <div class="line" id="ln0">${SIM.lines[0] || ''}</div>
+        <div class="line" id="ln1">${SIM.lines[1] || ''}</div>
+        <div class="line" id="ln2">${SIM.lines[2] || ''}</div>
+        <div class="spark" id="spark" aria-hidden="true">${SIM.spark.map(y => `<i style="--h:${y}%"></i>`).join('')}</div>
+      </section>
+
+      <section class="card empty m-history">
+        <img class="tile" src="assets/icons/history.webp" alt="">
+        <b>No session history yet</b>
+        <p class="sub">Past mining sessions will appear here once the backend stores them.</p>
+      </section>
+    </div>`;
+  },
+
+  rewards: () => {
+    const u = S.user, daily = dailyState();
+    S.lastReady = daily.ready;
+    return `
+    <h1 class="page-title">Rewards</h1>
+    <div class="page-narrow">
+      <section class="card green daily">
+        <div class="gift" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1zM12 8c2-4 6-4 6-1s-6 1-6 1z"/></svg></div>
+        <div>
+          <div class="label">Daily Reward</div>
+          <div class="sub">+${S.config.dailyBonus} PXS every 24 hours</div>
+        </div>
+        <button class="btn-green" type="button" onclick="claimDaily()" ${daily.ready ? '' : 'disabled'}>${daily.ready ? 'Claim Bonus' : 'Next in ' + daily.hoursLeft + 'h'}</button>
+      </section>
+      <section class="card">
+        <div class="label">Referral Rewards</div>
+        <p class="sub">You earn ${S.config.referralBonus} PXS when a friend verifies their email and collects at least ${S.config.referralMinPxs} PXS from mining.</p>
+        <div class="value sm" style="margin-top:12px">${u.referrals} <span class="unit">friends joined</span></div>
+      </section>
+    </div>`;
+  },
+
+  wallet: () => `
+    <h1 class="page-title">Wallet</h1>
+    <div class="page-narrow">
+      <section class="card center">
+        <span class="soon-badge">Available Soon</span>
+        <h2 style="margin-top:14px">PXS Wallet</h2>
+        <p class="sub">Wallet features open at pre-launch on ${fmtDate(S.config.launchDate)}.</p>
+        <div class="countdown" id="cd">${countdownText()}</div>
+        <p class="note">Your pre-launch reward balance is on the Home screen. It is not a token yet, has no cash value, and nothing is guaranteed.</p>
+      </section>
+    </div>`,
+
+  profile: () => VIEWS.home() + `
+    <div class="page-narrow" id="profileSection">
+      <section class="card flag-card">
+        <div class="label">Profile flag</div>
+        <p class="sub">Choose the flag shown on your avatar. It is saved on this device.</p>
+        <div class="flag-grid" role="radiogroup" aria-label="Profile flag">${flagOptions()}</div>
+      </section>
+    </div>
+    <div class="page-narrow">
+      <section class="card">
+        <div class="label">Account</div>
+        <p class="sub" style="margin-top:10px">Username: <b style="color:var(--text)">${esc(S.user.username)}</b></p>
+        <p class="sub">Email: <b style="color:var(--text)">${esc(S.user.email)}</b> ${S.user.emailVerified ? '<span style="color:var(--green)">verified</span>' : '<span style="color:var(--warn,#ffb35c)">not verified</span>'}</p>
+      </section>
+      <section class="card">
+        <div class="label">Invite Friends</div>
+        <p class="sub">You earn ${S.config.referralBonus} PXS when a friend verifies their email and collects at least ${S.config.referralMinPxs} PXS from mining.</p>
+        <div class="copyrow">
+          <input readonly value="${esc(refLink())}" onclick="this.select()" aria-label="Your referral link">
+          <button class="btn-blue" type="button" onclick="copyLink()">Copy</button>
+        </div>
+        <p class="sub">Friends joined: <b style="color:var(--green)">${S.user.referrals}</b></p>
+      </section>
+    </div>`,
+
+  achievements: () => {
+    const u = S.user;
+    const list = [
+      { t: 'Verify your email', d: 'Unlocks referral rewards', ok: !!u.emailVerified },
+      { t: 'First PXS earned', d: 'Earn your first pre-launch reward', ok: u.balance > 0 },
+      { t: 'Daily reward claimed', d: 'Claim your daily PXS once', ok: u.lastDaily > 0 },
+      { t: 'First friend joined', d: 'Invite someone with your link', ok: u.referrals > 0 },
+      { t: 'Mining streak', d: 'Coming soon', ok: false, soon: true }
+    ];
+    const done = list.filter(a => a.ok).length;
+    return `
+    <h1 class="page-title">Achievements</h1>
+    <div class="page-narrow">
+      <section class="card">
+        <div class="row"><span class="label">Progress</span><b>${done} / ${list.length}</b></div>
+        <div class="sysbar"><i style="width:${Math.round(done / list.length * 100)}%"></i></div>
+      </section>
+      <section class="card">
+        ${list.map(a => `
+        <div class="ach-row">
+          <img class="tile" src="assets/icons/achievement.webp" alt="">
+          <div><b>${esc(a.t)}</b><div class="sub">${esc(a.d)}</div></div>
+          <span class="pill ${a.ok ? '' : 'off'}"><i class="dot"></i>${a.ok ? 'Unlocked' : (a.soon ? 'Soon' : 'Locked')}</span>
+        </div>`).join('')}
+      </section>
+    </div>`;
+  },
+
+  notifications: () => `
+    <h1 class="page-title">Notifications</h1>
+    <div class="page-narrow">
+      <section class="card empty">
+        <img class="tile" src="assets/icons/notifications.webp" alt="">
+        <b>No notifications yet</b>
+        <p class="sub">Account and reward alerts will appear here once they are connected.</p>
+      </section>
+    </div>`,
+
+  transactions: () => `
+    <h1 class="page-title">Transactions</h1>
+    <div class="page-narrow">
+      <section class="card">
+        <div class="w-tx-wrap"><table class="w-tx"><thead><tr><th>Date and time</th><th>Type</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead><tbody id="txBody"></tbody></table></div>
+        <p class="sub" id="txEmpty">Loading…</p>
+      </section>
+    </div>`,
+
+  security: () => `
+    <h1 class="page-title">Security</h1>
+    <div class="page-narrow">
+      <section class="card">
+        <div class="row"><span class="label">Email</span>
+          <span class="pill ${S.user.emailVerified ? '' : 'off'}"><i class="dot"></i>${S.user.emailVerified ? 'Verified' : 'Not verified'}</span>
+        </div>
+        <p class="sub">${esc(S.user.email)}</p>
+      </section>
+      <section class="card">
+        <div class="label">Password</div>
+        <p class="sub">Change the password for this account.</p>
+        <button class="btn-blue" type="button" disabled title="Coming soon">Change password · Soon</button>
+      </section>
+      <section class="card">
+        <div class="label">Two-factor authentication</div>
+        <p class="sub">Add a second step when you log in.</p>
+        <button class="btn-blue" type="button" disabled title="Coming soon">Set up · Soon</button>
+      </section>
+      <section class="card">
+        <div class="label">This device</div>
+        <p class="sub">You are signed in on this browser.</p>
+      </section>
+    </div>`,
+
+  token: () => `
+    <h1 class="page-title">PXS Token</h1>
+    <div class="page-narrow">
+      <section class="card">
+        <div class="label">Status</div>
+        <p class="sub">The PXS Token has not been issued. Your balance is a pre-launch reward balance: it is not a token, has no cash value, and nothing is guaranteed.</p>
+        <span class="pill off"><i class="dot"></i>Not issued</span>
+      </section>
+      <section class="card">
+        <div class="item"><span class="sub">Pre-launch date</span><b>${fmtDate(S.config.launchDate)}</b></div>
+        <div class="item"><span class="sub">Token price</span><b>Not available</b></div>
+      </section>
+      <section class="card empty">
+        <img class="tile" src="assets/pxs-logo.webp" alt="">
+        <b>Token details coming soon</b>
+        <p class="sub">Supply, distribution, and launch terms will be published before launch.</p>
+      </section>
+    </div>`,
+
+  miningstats: () => {
+    const on = !!S.user.miningSince;
+    return `
+    <h1 class="page-title">Mining Statistics</h1>
+    <div class="page-narrow">
+      <section class="card">
+        <div class="row"><span class="label">Pending this session</span>
+          <span class="pill ${on ? '' : 'off'}"><i class="dot"></i>${on ? 'Mining' : 'Idle'}</span>
+        </div>
+        <div class="value" style="margin-top:8px">${on ? fmt3(pending()) : '0.000'}<span class="unit"> PXS</span></div>
+        <p class="sub">${on ? 'Not credited yet. Stop & collect to add it to your balance.' : 'Start mining from the Mining screen.'}</p>
+      </section>
+      <section class="card">
+        <div class="item"><span class="sub">Reward rate</span><b>${S.config.rate} PXS / hour</b></div>
+        <div class="item"><span class="sub">Session cap</span><b>${S.config.maxHours} hours</b></div>
+        <div class="item"><span class="sub">Maximum per session</span><b>${S.config.rate * S.config.maxHours} PXS</b></div>
+      </section>
+      <section class="card empty">
+        <img class="tile" src="assets/icons/hashrate-gauge.webp" alt="">
+        <b>No session history yet</b>
+        <p class="sub">Past sessions will appear here once the backend stores them.</p>
+      </section>
+    </div>`;
+  },
+
+  referrals: () => `
+    <h1 class="page-title">Referrals</h1>
+    <div class="page-narrow">
+      <section class="card">
+        <div class="label">Your referral link</div>
+        <input readonly value="${esc(refLink())}" aria-label="Your referral link" onclick="this.select()" style="margin:10px 0">
+        <button class="btn-green block" type="button" onclick="copyLink()">Copy link</button>
+      </section>
+      <section class="card">
+        <div class="item"><span class="sub">Friends joined</span><b>${S.user.referrals}</b></div>
+        <div class="item"><span class="sub">Reward per friend</span><b>${S.config.referralBonus} PXS</b></div>
+      </section>
+      <section class="card">
+        <div class="label">How it works</div>
+        <p class="sub">You earn ${S.config.referralBonus} PXS when a friend verifies their email and collects at least ${S.config.referralMinPxs} PXS from mining. Referral payouts are not active yet.</p>
+      </section>
+    </div>`,
+
+  whitepaper: () => `
+    <h1 class="page-title">Whitepaper</h1>
+    <div class="page-narrow wp">
+      <p class="wp-meta">PXS Token · Project Vision, Utility and Ecosystem Framework · Empowering People. Connecting Opportunities. Building a Better Digital Future.</p>
+<figure class="wp-fig wp-hero"><img src="assets/illustrations/about-global-network-hero.webp" width="1672" height="941" alt="Abstract concept of a glowing green coin above a global network of connected points"><figcaption>Concept illustration. Not the official logo.</figcaption></figure><section class="card wp-notice"><div class="label">Preliminary draft · Version 1.0</div><p class="sub">This is a preliminary project white paper. It describes proposed plans, allocations, utilities, and development milestones. It does not establish that PXS is already issued, operational, exchange-listed, audited, or legally approved. Nothing in this document is an offer to sell securities or a public investment solicitation.</p><p class="sub"><b>PXS Token is not issued.</b> No contract is deployed and public trading is not established.</p></section><details class="card wp-sec"><summary><span>1. Executive Summary</span></summary><div class="wp-body"><p>PXS Token is a proposed digital utility token designed to support an interconnected ecosystem where individuals can participate, learn, develop skills, contribute to communities, access opportunities, and pursue personal and professional goals.</p><p>The PXS ecosystem envisions combining blockchain technology, digital participation, community engagement, reward mechanisms, and future partnerships into one accessible platform.</p><p>The project aims to explore how digital assets can become more useful beyond speculative trading.</p><p>Rather than focusing exclusively on cryptocurrency prices, PXS aims to build an ecosystem centered on participation, contribution, collaboration, and meaningful utility.</p><p>Our vision is simple: To create a digital ecosystem where technology helps people turn opportunities into progress.</p></div></details><details class="card wp-sec"><summary><span>2. Project Vision</span></summary><div class="wp-body"><figure class="wp-fig"><img src="assets/illustrations/vision-future-city.webp" width="994" height="440" loading="lazy" alt="Futuristic city skyline with glowing towers and connected transport"><figcaption>Concept illustration. Not a product screenshot.</figcaption></figure><p>PXS envisions a connected digital environment where individuals can participate in opportunities that support their ambitions.</p><p>The ecosystem is built around five principles:</p><ul><li>1. Accessibility: Making digital participation easier to understand and access.</li><li>2. Opportunity: Connecting people with educational, creative, entrepreneurial, and community opportunities.</li><li>3. Participation: Recognizing meaningful contributions through transparent reward mechanisms.</li><li>4. Innovation: Exploring blockchain, AI, and emerging digital technologies.</li><li>5. Community: Building an ecosystem where collaboration creates shared value.</li></ul></div></details><details class="card wp-sec"><summary><span>3. Mission</span></summary><div class="wp-body"><figure class="wp-fig"><img src="assets/illustrations/mission-technology.webp" width="990" height="440" loading="lazy" alt="Robotic hand holding a glowing digital cube connected to a network"><figcaption>Concept illustration. Not a product screenshot.</figcaption></figure><p>To develop a digital ecosystem that combines technology, utility, and community participation to help individuals pursue their goals.</p><p>PXS aims to create opportunities for people regardless of their geographical location or economic background.</p></div></details><details class="card wp-sec"><summary><span>4. The PXS Ecosystem</span></summary><div class="wp-body"><figure class="wp-fig"><img src="assets/illustrations/ecosystem-global.webp" width="994" height="394" loading="lazy" alt="Earth at night with a glowing network of connection lines"><figcaption>Concept illustration. Not a product screenshot.</figcaption></figure><p>The proposed ecosystem consists of interconnected services.</p><h4>4.1 PXS Wallet</h4><p>A digital wallet interface intended to support:</p><ul><li>PXS balance management.</li><li>Transaction history.</li><li>Token transfers.</li><li>Future supported payment integrations.</li><li>Wallet security features.</li></ul><h4>4.2 PXS Rewards</h4><p>A participation-based rewards system. Potential reward activities include:</p><ul><li>Community contributions.</li><li>Educational participation.</li><li>Verified platform activities.</li><li>Ecosystem engagement.</li><li>Approved promotional campaigns.</li></ul><p>Rewards will be subject to transparent eligibility rules and available funding.</p><h4>4.3 PXS Learn</h4><p>A proposed learning and development initiative. Potential areas include:</p><ul><li>Digital literacy.</li><li>Financial education.</li><li>Artificial intelligence.</li><li>Blockchain technology.</li><li>Entrepreneurship.</li><li>Technical skills.</li></ul><h4>4.4 PXS Community</h4><p>A community environment intended to connect participants, creators, developers, entrepreneurs, and organizations. Potential features include:</p><ul><li>Community initiatives.</li><li>Collaborative projects.</li><li>Knowledge sharing.</li><li>Contributor recognition.</li><li>Community proposals.</li></ul><h4>4.5 PXS Opportunities</h4><p>A future initiative exploring connections to:</p><ul><li>Digital services.</li><li>Creator opportunities.</li><li>Business collaborations.</li><li>Educational programs.</li><li>Approved partner benefits.</li></ul><p>Access to opportunities will depend on actual partnerships and program availability.</p><h4>4.6 PXS Governance</h4><p>A proposed governance framework allowing eligible token holders to participate in selected ecosystem decisions. Potential areas include:</p><ul><li>Community proposals.</li><li>Ecosystem development priorities.</li><li>Community initiatives.</li><li>Reward program improvements.</li></ul><p>Governance powers will depend on the eventual technical and legal structure.</p></div></details><details class="card wp-sec"><summary><span>5. Token Information</span></summary><div class="wp-body"><p>The proposed supply and token specifications are subject to technical, economic, legal, and community validation.</p><p>No token contract or public trading availability is implied by this document.</p><div class="wp-table-wrap"><table class="wp-table"><thead><tr><th>Specification</th><th>Proposed information</th></tr></thead><tbody><tr><td>Token name</td><td>PXS Token</td></tr><tr><td>Symbol</td><td>PXS</td></tr><tr><td>Project</td><td>PXS Coin – Pax Silica</td></tr><tr><td>Maximum supply</td><td>1,000,000,000 PXS</td></tr><tr><td>Token type</td><td>Utility-oriented digital asset</td></tr><tr><td>Blockchain</td><td>To be determined</td></tr><tr><td>Token standard</td><td>To be determined</td></tr><tr><td>Contract address</td><td>Not deployed</td></tr><tr><td>Launch status</td><td>Pre-launch</td></tr><tr><td>Public trading</td><td>Not established</td></tr></tbody></table></div></div></details><details class="card wp-sec"><summary><span>6. Proposed Tokenomics</span></summary><div class="wp-body"><p>The following is a preliminary allocation model for discussion.</p><p>Proposed total supply: 1 billion PXS.</p><div class="wp-table-wrap"><table class="wp-table"><thead><tr><th>Allocation</th><th>Percentage</th><th>PXS</th></tr></thead><tbody><tr><td>Community rewards</td><td>40%</td><td>400M</td></tr><tr><td>Ecosystem development</td><td>20%</td><td>200M</td></tr><tr><td>Treasury</td><td>15%</td><td>150M</td></tr><tr><td>Core team</td><td>10%</td><td>100M</td></tr><tr><td>Liquidity provision</td><td>10%</td><td>100M</td></tr><tr><td>Advisors</td><td>5%</td><td>50M</td></tr><tr><td>Total</td><td>100%</td><td>1B</td></tr></tbody></table></div><h4>6.1 Community Rewards — 40%</h4><p>Designed to support future participation and contribution programs. Distribution should follow published rules, eligibility requirements, and transparent accounting.</p><h4>6.2 Ecosystem Development — 20%</h4><p>Intended for:</p><ul><li>Platform development.</li><li>Infrastructure.</li><li>Technology integrations.</li><li>Developer initiatives.</li><li>Ecosystem expansion.</li></ul><h4>6.3 Treasury — 15%</h4><p>Proposed for long-term ecosystem sustainability, approved initiatives, and operational requirements.</p><h4>6.4 Core Team — 10%</h4><p>Proposed allocation for the individuals responsible for building and maintaining the ecosystem. A transparent vesting schedule should be established before token launch.</p><h4>6.5 Liquidity — 10%</h4><p>Reserved in the proposed model for future liquidity arrangements, subject to exchange, legal, and technical requirements.</p><h4>6.6 Advisors — 5%</h4><p>Intended for qualified advisors and contributors who provide measurable strategic or technical value.</p><p>All allocations remain proposals until formally approved and documented.</p></div></details><details class="card wp-sec"><summary><span>7. Token Utility</span></summary><div class="wp-body"><p>PXS aims to develop practical uses for its token. Potential utilities include:</p><ul><li>A. Ecosystem Access: access to selected services and features where supported.</li><li>B. Participation Rewards: recognition for eligible ecosystem activities.</li><li>C. Digital Services: potential payment functionality for approved services and participating merchants.</li><li>D. Community Initiatives: support for eligible projects and ecosystem development.</li><li>E. Governance Participation: participation in approved community decisions.</li><li>F. Partner Benefits: potential discounts, services, and benefits through verified participating partners.</li></ul><p>The existence of these proposed utilities does not guarantee that every feature will be launched.</p></div></details><details class="card wp-sec"><summary><span>8. Reward and Participation Model</span></summary><div class="wp-body"><figure class="wp-fig"><img src="assets/illustrations/rewards-participation.webp" width="990" height="388" loading="lazy" alt="Gift box with glowing green coins floating around it"><figcaption>Concept illustration. Not a product screenshot.</figcaption></figure><p>PXS proposes a transparent participation framework. The platform may distinguish between:</p><ul><li>Experience points.</li><li>Promotional rewards.</li><li>Pending token allocations.</li><li>Distributed PXS tokens.</li><li>Available wallet balances.</li></ul><p>These categories must never be confused.</p><p>In particular, simulated mining activity or dashboard points must not be represented as actual blockchain mining or withdrawable cryptocurrency.</p><p>Any future token distribution must have verifiable records and published eligibility requirements.</p></div></details><details class="card wp-sec"><summary><span>9. Technology and Security</span></summary><div class="wp-body"><figure class="wp-fig"><img src="assets/illustrations/values-security.webp" width="992" height="394" loading="lazy" alt="Glowing shield with a padlock and security icons"><figcaption>Concept illustration. Not a product screenshot.</figcaption></figure><p>The PXS technology framework is intended to explore:</p><ul><li>Blockchain infrastructure.</li><li>Secure wallet integrations.</li><li>Smart contract functionality.</li><li>Transaction verification.</li><li>Account security.</li><li>Transparent reward accounting.</li><li>Monitoring and risk controls.</li></ul><p>Before launch, the project should undergo:</p><ul><li>1. Smart contract development and review.</li><li>2. Independent security auditing.</li><li>3. Wallet integration testing.</li><li>4. Transaction verification testing.</li><li>5. Vulnerability assessment.</li><li>6. Operational security review.</li></ul><p>The selected blockchain and technical architecture will be disclosed before deployment.</p></div></details><details class="card wp-sec"><summary><span>10. Roadmap</span></summary><div class="wp-body"><p>The PXS roadmap is organized into five major development stages.</p><h4>Phase 1 — Foundation</h4><p>Project architecture and preparation. Objectives:</p><ul><li>Establish the PXS project identity.</li><li>Define the ecosystem vision.</li><li>Prepare the white paper.</li><li>Develop the initial tokenomics proposal.</li><li>Establish project documentation.</li><li>Build the frontend application.</li><li>Develop the PXS website and dashboard.</li><li>Prepare community channels.</li></ul><p>Expected outcome: A documented project foundation and initial application experience.</p><h4>Phase 2 — Community and Ecosystem Validation</h4><p>Community participation and feedback. Objectives:</p><ul><li>Introduce the PXS ecosystem publicly.</li><li>Build an initial community.</li><li>Collect user feedback.</li><li>Evaluate proposed token utilities.</li><li>Develop participation guidelines.</li><li>Establish transparent reward policies.</li><li>Explore potential ecosystem partnerships.</li></ul><p>Expected outcome: A validated ecosystem proposal and improved product requirements.</p><h4>Phase 3 — Token Design and Development</h4><p>Technical preparation. Objectives:</p><ul><li>Select a suitable blockchain.</li><li>Finalize token supply and allocation.</li><li>Establish vesting schedules.</li><li>Design token distribution mechanisms.</li><li>Develop smart contracts.</li><li>Prepare wallet architecture.</li><li>Define transaction and governance rules.</li></ul><p>Expected outcome: A technically specified token ready for independent review and testing.</p><h4>Phase 4 — Security, Testing and Compliance</h4><p>Pre-launch verification. Objectives:</p><ul><li>Conduct independent smart contract audits.</li><li>Test wallet functionality.</li><li>Review token distribution mechanisms.</li><li>Perform application security assessments.</li><li>Review applicable regulatory requirements.</li><li>Establish operational and incident-response procedures.</li><li>Publish final token documentation.</li></ul><p>Expected outcome: A verified and legally reviewed launch-readiness package.</p><h4>Phase 5 — Utility and Ecosystem Launch</h4><p>Gradual ecosystem activation. Objectives:</p><ul><li>Deploy the approved token contract.</li><li>Publish verified contract information.</li><li>Activate supported wallet functionality.</li><li>Introduce approved reward mechanisms.</li><li>Launch initial ecosystem utilities.</li><li>Develop verified partner integrations.</li><li>Explore compliant liquidity and exchange opportunities.</li><li>Continue platform improvements.</li></ul><p>Expected outcome: A functioning PXS ecosystem with clearly documented and operational utilities.</p><p>The roadmap describes intended milestones, not guaranteed launch dates. Progress depends on funding, technical readiness, security reviews, regulatory requirements, and project decisions.</p></div></details><details class="card wp-sec"><summary><span>11. Governance and Transparency</span></summary><div class="wp-body"><figure class="wp-fig"><img src="assets/illustrations/community-participation.webp" width="994" height="376" loading="lazy" alt="Group of people with arms around each other in front of a glowing globe"><figcaption>Concept illustration. Not a product screenshot.</figcaption></figure><p>PXS intends to establish a transparent operational framework. Proposed practices include:</p><ul><li>Public token allocation documentation.</li><li>Published token distribution records.</li><li>Treasury reporting.</li><li>Vesting disclosures.</li><li>Community feedback mechanisms.</li><li>Security disclosures.</li><li>Updates on development progress.</li></ul><p>The project should publish verified information rather than unsupported claims.</p></div></details><details class="card wp-sec"><summary><span>12. Partnerships and Global Opportunities</span></summary><div class="wp-body"><p>PXS seeks to explore future collaborations with organizations working in:</p><ul><li>Education.</li><li>Digital technology.</li><li>Artificial intelligence.</li><li>Entrepreneurship.</li><li>Financial technology.</li><li>Digital infrastructure.</li><li>Community development.</li></ul><p>The long-term vision is to create a connected ecosystem that can serve participants across different countries.</p><p>Any partnership or institutional affiliation will be announced only after formal confirmation.</p><h4>Relationship to Pax Silica</h4><p>PXS uses the Pax Silica name as part of its project identity and draws inspiration from broader discussions around technological development, digital infrastructure, and innovation.</p><p>PXS is not represented by this document as an official Pax Silica government initiative, institutional partner, or endorsed program.</p><p>No affiliation should be inferred without verifiable authorization.</p></div></details><details class="card wp-sec"><summary><span>13. Risk Factors</span></summary><div class="wp-body"><p>Participation in digital asset ecosystems involves significant risks. These include:</p><ul><li>Cryptocurrency market volatility.</li><li>Regulatory uncertainty.</li><li>Smart contract vulnerabilities.</li><li>Cybersecurity incidents.</li><li>Liquidity limitations.</li><li>Technology and infrastructure failures.</li><li>Adoption and execution risks.</li><li>Changes in project priorities.</li><li>Potential loss of digital assets.</li></ul><p>PXS does not guarantee profits, token appreciation, passive income, investment returns, or successful achievement of personal goals.</p><p>Users should understand the risks before participating in any future token-related activity.</p></div></details><details class="card wp-sec"><summary><span>14. Legal and Regulatory Framework</span></summary><div class="wp-body"><p>Before public token issuance, the project must obtain appropriate legal and regulatory guidance for the jurisdictions in which it intends to operate.</p><p>For the Philippines, this includes evaluating applicable requirements and the respective roles of relevant authorities, including:</p><ul><li>Securities and Exchange Commission (SEC).</li><li>Bangko Sentral ng Pilipinas (BSP).</li><li>Other relevant government authorities where applicable.</li></ul><p>The project&#x27;s final structure, distribution, marketing, custody, exchange arrangements, and services must be reviewed against applicable regulations.</p><p>This document is not an offer to sell securities, a public investment solicitation, or a guarantee of regulatory approval.</p></div></details><details class="card wp-sec"><summary><span>15. Conclusion</span></summary><div class="wp-body"><p>PXS is built around a long-term vision: making digital technology more accessible, useful, and connected to real opportunities.</p><p>The project aims to develop an ecosystem where individuals can participate, contribute, learn, collaborate, and pursue their ambitions.</p><p>The future of digital technology should not be measured only by financial figures. It should also be measured by the opportunities it creates and the people it empowers.</p></div></details><section class="card wp-notice"><div class="label">Important document notice</div><p class="sub">All proposed tokenomics, technical specifications, governance arrangements, and roadmap milestones require formal validation before implementation. Document owner: PXS Coin – Pax Silica Project. Status: Preliminary / Pre-launch. Version 1.0.</p></section>
+    </div>`,
+
+  community: () => `
+    <h1 class="page-title">Community</h1>
+    <div class="page-narrow">
+      <section class="card">
+        <div class="head"><img class="tile-s" src="assets/icons/community.webp" alt=""><span class="label">PXS Community</span><span class="sim">Mock</span></div>
+        <p class="sub">Channels open at launch. The layout below is a mock for review, with no live data.</p>
+      </section>
+      <section class="card">
+        <div class="item"><span class="sub">Announcements</span><span class="pill off"><i class="dot"></i>Opens at launch</span></div>
+        <div class="item"><span class="sub">Learning</span><span class="pill off"><i class="dot"></i>Opens at launch</span></div>
+        <div class="item"><span class="sub">Builders</span><span class="pill off"><i class="dot"></i>Opens at launch</span></div>
+      </section>
+      <section class="card empty">
+        <img class="tile" src="assets/icons/community.webp" alt="">
+        <b>Member directory coming soon</b>
+        <p class="sub">Profiles and groups will appear here once community features are launched.</p>
+      </section>
+    </div>`,
+
+  help: () => `
+    <h1 class="page-title">Help &amp; Support</h1>
+    <div class="page-narrow">
+      ${chatShell()}
+      <section class="card">
+        <div class="label">Frequently asked</div>
+        <details class="faq"><summary>What is the pre-launch balance?</summary><p class="sub">A reward balance kept inside this app. It is not a token, has no cash value, and cannot be withdrawn.</p></details>
+        <details class="faq"><summary>How does mining work?</summary><p class="sub">Mining earns 2 PXS per hour. A session collects at most 24 hours, and you collect your reward when you stop.</p></details>
+        <details class="faq"><summary>Why is a referral reward pending?</summary><p class="sub">Your friend must verify their email and collect at least 2 PXS from mining before the referral is paid.</p></details>
+        <details class="faq"><summary>Is the PXS Token available?</summary><p class="sub">No. The token has not been issued. See the whitepaper, and details will be published before launch.</p></details>
+      </section>
+      <section class="card">
+        <div class="label">Contact support</div>
+        <p class="sub">A support contact has not been set up yet.</p>
+        <button class="btn-blue" type="button" disabled title="Coming soon">Contact support · Soon</button>
+      </section>
+    </div>`,
+
+  settings: () => `
+    <h1 class="page-title">Settings</h1>
+    <section class="card install-card ${window.__pxsInstallable ? '' : 'hidden'}" id="installCard">
+      <div class="label">Install app</div>
+      <p class="sub">Add PXS to your home screen for a full-screen app experience.</p>
+      <button class="btn-green" type="button" onclick="installApp()">Install PXS</button>
+    </section>
+    <div class="page-narrow">
+      <section class="card">
+        <div class="label">Email verification</div>
+        <p class="sub" style="margin:10px 0 14px">${S.user.emailVerified ? 'Your email is verified.' : 'Verify your email to unlock referral rewards.'}</p>
+        ${S.user.emailVerified ? '' : '<button class="btn-blue" type="button" onclick="resendVerify()">Resend verification email</button>'}
+      </section>
+      <section class="card">
+        <div class="label">Session</div>
+        <p class="sub" style="margin:10px 0 14px">Log out on this device.</p>
+        <button class="btn-blue" type="button" onclick="logout()">Log out</button>
+      </section>
+    </div>`
+};
+
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(refLink());
+    toast('Referral link copied');
+  } catch {
+    toast('Copy failed. Select the link and copy it manually.');
+  }
+}
+
+async function toggleMine() {
+  if (S.pending) return;   // a double tap must not start and immediately stop mining
+  S.pending = true;
+  try {
+    const d = await api('/mine', {});
+    S.user = d.user;
+    toast(d.user.miningSince ? 'Mining started' : `Collected ${d.collected} PXS`);
+    show(S.tab);
+  } catch (e) { toast(e.message); }
+  finally { S.pending = false; }
+}
+
+async function claimDaily() {
+  if (S.pending) return;
+  S.pending = true;
+  try {
+    const d = await api('/daily', {});
+    S.user = d.user;
+    toast(`+${S.config.dailyBonus} PXS claimed`);
+    show(S.tab === 'home' ? 'home' : 'rewards');
+  } catch (e) { toast(e.message); }
+  finally { S.pending = false; }
+}
+
+// Init: read links from emails (?ref, ?verify, ?reset), then restore the session
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const authAccessToken = hash.get('access_token');
+  if (authAccessToken) S.token = authAccessToken;
+  const verifyToken = params.get('verify');
+  const resetToken = params.get('reset');
+  INPUT.referral.value = params.get('ref') || '';
+  history.replaceState(null, '', location.pathname);   // keep tokens out of the address bar and history
+  setMode('register');
+
+  if (resetToken || hash.get('type') === 'recovery') { S.resetToken = 'supabase'; setMode('reset'); }
+
+  if (verifyToken) {
+    try { await api('/verify', { token: verifyToken }); toast('Email verified'); }
+    catch (err) { toast(err.message); }
+  }
+
+  // Access tokens stay in memory only. Restore a session through the HttpOnly refresh cookie.
+  if (S.token || await refreshSession()) {
+    try { start(await api('/me')); }
+    catch (err) {
+      S.token = '';
+      if (err.status !== 401) toast(err.message);
+    }
+  }
+})();
+netPill();
+</script>
+<!--PWA-START-->
+<script>
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); window.__pxsDeferredInstall = e; window.__pxsInstallable = true;
+  const card = document.getElementById('installCard'); if (card) card.classList.remove('hidden');
+});
+window.addEventListener('appinstalled', () => {
+  window.__pxsDeferredInstall = null; window.__pxsInstallable = false;
+  const card = document.getElementById('installCard'); if (card) card.classList.add('hidden');
+  if (typeof toast === 'function') toast('PXS installed');
+});
+function installApp() {
+  const e = window.__pxsDeferredInstall; if (!e) return;
+  e.prompt(); e.userChoice.finally(() => { window.__pxsDeferredInstall = null; });
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+</script>
+<!--PWA-END-->
+<script>
+/* Welcome intro: shown once, and never when already signed in. */
+(function () {
+  const KEY = 'pxs_intro_v1';
+  const N = 3;
+  let idx = 0, sx = null;
+  const el = id => document.getElementById(id);
+  const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  const mark = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(n) {
+    idx = Math.max(0, Math.min(N - 1, n));
+    el('introSlides').style.transform = 'translateX(' + (-idx * 100) + '%)';
+    document.querySelectorAll('#introDots i').forEach((d, k) => d.classList.toggle('on', k === idx));
+    el('introNext').textContent = idx === N - 1 ? 'Get started' : 'Next';
+  }
+  window.introNext = () => { if (idx < N - 1) go(idx + 1); else introDone(); };
+  window.introDone = () => { mark(); el('intro').classList.add('hidden'); };
+  const root = el('intro');
+  root.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener('touchend', e => {
+    if (sx == null || !root.classList.contains('ready')) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) go(dx < 0 ? idx + 1 : idx - 1);
+  });
+  document.addEventListener('keydown', e => {
+    if (root.classList.contains('hidden') || !root.classList.contains('ready')) return;
+    if (e.key === 'ArrowRight') go(idx + 1);
+    if (e.key === 'ArrowLeft') go(idx - 1);
+  });
+  const signedIn = (typeof S !== 'undefined') && !!S.token;
+  if (!seen() && !signedIn) {
+    root.classList.remove('hidden');
+    setTimeout(() => root.classList.add('ready'), reduce ? 300 : 1800);
+  }
+})();
+</script>
+</body>
+</html>
