@@ -1,0 +1,14 @@
+{
+  "name": "pxs-innovation-token",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PXS Innovation Token — Pax Silica Cloudflare Worker starter",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler types"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
