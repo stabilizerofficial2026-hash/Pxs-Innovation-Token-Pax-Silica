@@ -1,50 +1,62 @@
 # PXS Innovation Token — Pax Silica
 
-A Cloudflare Workers + Supabase starter for the PXS mining-platform frontend.
+Responsive PXS dashboard starter built for Cloudflare Workers and the existing Supabase A/B project split.
 
 ## Current deployment
 
 - Cloudflare Worker: `pxs-innovation-token`
-- Primary identity project (Pax Silica A): `https://hfxpoeevktkbymnfovvk.supabase.co`
-- Rewards project (PXS Rewards B): `https://ltljcxsyfhrychoxyugo.supabase.co`
+- Identity: Pax Silica A — `https://hfxpoeevktkbymnfovvk.supabase.co`
+- Rewards: PXS Rewards B — `https://ltljcxsyfhrychoxyugo.supabase.co`
 - Chain target: Ethereum
 - Token contract: not deployed
-- Reward cadence: daily (not enabled until the ledger and payout controls are implemented)
+- Reward cadence: daily, not enabled
 
-## Safety status
+## Repository contents
 
-This repository is a pre-launch starter. It does not claim real mining, token balances, hashrate, or payouts. Mining and payouts must remain disabled until the server-side ledger, anti-abuse controls, audit trail, and deployed token contract are verified.
+- `worker.js` — responsive dashboard and health endpoint.
+- `wrangler.toml` — Cloudflare Worker configuration.
+- `supabase/rewards-b/001_mining_ledger.sql` — server-only session and reward-ledger schema for Rewards B.
+- `docs/architecture.md` — trust boundaries, reward lifecycle, and launch gates.
+- `.dev.vars.example` — local placeholders only.
 
-Never put Supabase service-role keys, database passwords, wallet private keys, or signing secrets in frontend code or plain-text Worker variables. Use encrypted Worker secrets for privileged credentials and server-side authorization. Supabase publishable keys are safe for client exposure only when Row Level Security is correctly configured.
+## Local development
 
-## Environment bindings
+```sh
+npm install
+npm run dev
+``
 
-The Worker uses these public configuration bindings:
+Deploy manually with:
+
+```sh
+npx wrangler deploy
+``
+
+## Worker bindings
+
+Public configuration is configured in Cloudflare:
 
 - `PAX_SILICA_SUPABASE_URL`
 - `PAX_SILICA_SUPABASE_PUBLISHABLE_KEY`
 - `PXS_REWARDS_SUPABASE_URL`
 - `PXS_REWARDS_SUPABASE_PUBLISHABLE_KEY`
 
-Legacy aliases currently supported:
+The Worker also currently retains the `SUPABASE_A_*` and `SUPABASE_B_*` aliases.
 
-- `SUPABASE_A_URL`, `SUPABASE_A_PUBLISHABLE_KEY`
-- `SUPABASE_B_URL`, `SUPABASE_B_PUBLISHABLE_KEY`
+## Security and launch status
 
-Privileged values, when introduced, must be stored as encrypted Cloudflare Worker secrets, not regular variables.
+The current UI is a pre-launch dashboard. It does not represent simulated hashrate, balances, or earnings as real. Mining and daily payouts are disabled.
 
-## Local development
+Never commit Supabase service-role/secret keys, database passwords, wallet private keys, or signing secrets. Privileged values belong in encrypted Cloudflare Worker secrets. Supabase publishable keys are safe for browser use only with correctly configured Row Level Security.
 
-Install dependencies and run the project with the scripts defined in `package.json` once the app scaffold is added.
+The Rewards B migration intentionally enables RLS without client policies. Apply it only after reviewing the target project and schema. No privileged server integration or payout signer has been configured yet.
 
-## Deployment
+## Launch gates
 
-The Worker is deployed directly to Cloudflare. GitHub Actions automation should be added only after the repository's Actions and Workflows permissions are explicitly available.
-
-## Roadmap
-
-1. Add the responsive PXS dashboard frontend.
-2. Integrate Supabase Auth with Pax Silica A.
-3. Implement a server-authoritative mining-session ledger in Rewards B.
-4. Add idempotent daily reward accrual, immutable ledger entries, abuse controls, and audit logs.
-5. Verify Ethereum token contract and payout signer before enabling transfers.
+1. Integrate and verify Supabase A authentication.
+2. Verify the authenticated principal server-side before any Rewards B operation.
+3. Apply and review the Rewards B ledger migration and grants.
+4. Implement server-authoritative mining sessions and anti-abuse controls.
+5. Add daily reward accrual with deterministic idempotency, approvals, reversals, and reconciliation.
+6. Deploy and independently verify the Ethereum token contract.
+7. Protect payout signing with managed key custody and operational controls.
