@@ -1,0 +1,43 @@
+# Cloudflare Workers deployment for PXS Coin.
+# The Render deployment (../render.yaml, ../server.js) is unchanged and remains a separate target.
+# Deploy from this folder:  npx wrangler deploy
+# Secrets (never put these in this file):
+#   npx wrangler secret put SUPABASE_A_PUBLISHABLE_KEY
+#   npx wrangler secret put SUPABASE_A_SECRET_KEY
+#   npx wrangler secret put SUPABASE_B_SECRET_KEY
+
+name = "pxs-coin"
+main = "src/worker.mjs"
+compatibility_date = "2025-09-01"
+# nodejs_compat provides Buffer, used by the attachment checks in supabase-api.js.
+compatibility_flags = ["nodejs_compat"]
+
+# Static files come from ../public. run_worker_first makes every request pass through the Worker,
+# so each static response also gets the security headers. Without it, Cloudflare serves files directly.
+[assets]
+directory = "../public"
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "none"
+run_worker_first = true
+
+# Login, recovery, support and upload throttles. One Durable Object per key gives exact, shared counts.
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]
+
+# Replaces the setInterval purge in server.js: attachments past their grace period are removed.
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+NODE_ENV = "production"
+# Must match the exact public origin (custom domain) registered in Supabase Auth redirect URLs.
+APP_URL = "https://REPLACE-WITH-YOUR-DOMAIN"
+# Public project URLs are not secret.
+SUPABASE_A_URL = "https://REPLACE-PROJECT-A.supabase.co"
+SUPABASE_B_URL = "https://REPLACE-PROJECT-B.supabase.co"
