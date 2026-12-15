@@ -74,6 +74,10 @@ Before deploying, confirm:
 
 The Render blueprint currently selects a paid `starter` plan. Review the selected plan and price in your Render account before applying it.
 
+## Cloudflare Workers
+
+A Cloudflare Workers build lives in `cloudflare/`. It uses the same API code, Durable Object rate limits, and Cron Trigger for attachment cleanup. Deploy steps and the audit are in `docs/CLOUDFLARE_AUDIT.md`. The Render build in this README is unchanged.
+
 ## Product and security boundaries
 
 - Mining is a time-based simulator. It is not proof-of-work and does not represent real blockchain mining.

@@ -1,7 +1,7 @@
 // Supabase-backed API mode (Project A: identity). Enabled when SUPABASE_A_URL,
 // SUPABASE_A_PUBLISHABLE_KEY and SUPABASE_A_SECRET_KEY are set.
 // The secret key is used only by this server and is never sent to the browser.
-const { isLimited, recordFail, clearFails, loginKey } = require('./limiter');
+const { loginKey, createMemoryLimits } = require('./limiter');
 const CONFIG = require('./config');
 const BOT = require('./support-bot');
 
@@ -23,7 +23,7 @@ const json = async (url, options = {}) => {
 // An error whose message is written for the browser and may be shown as-is
 const exposed = (status, message) => Object.assign(new Error(message), { status, expose: true });
 
-const createSupabaseApi = ({ url, publishableKey, secretKey, appUrl, rewards }) => {
+const createSupabaseApi = ({ url, publishableKey, secretKey, appUrl, rewards, limits = createMemoryLimits() }) => {
   const base = url.replace(/\/$/, '');
   // Refresh token lives only in an HttpOnly cookie. The browser never exposes it to page scripts.
   const COOKIE = 'pxs_rt';
@@ -51,15 +51,8 @@ const createSupabaseApi = ({ url, publishableKey, secretKey, appUrl, rewards }) 
   const adminPost = async (table, body) => json(`${base}/rest/v1/${table}`, {
     method: 'POST', headers: { ...adminHeaders(), Prefer: 'return=representation' }, body: JSON.stringify(body)
   });
-  // One reset or verification email per address per minute. In-memory: each server instance keeps its own count.
-  const mailLast = new Map();
-  const mailThrottled = (key, ms = 60 * 1000) => {
-    const now = Date.now();
-    if (mailLast.size > 10000) mailLast.clear();
-    if (now - (mailLast.get(key) || 0) < ms) return true;
-    mailLast.set(key, now);
-    return false;
-  };
+  // One reset or verification email per address per minute. Counted by the injected limiter (shared across Workers).
+  const mailThrottled = (key, ms = 60 * 1000) => limits.hit('mail:' + key, 1, ms);
   // Best-effort audit trail for sensitive account actions. Recording never blocks the user action.
   const logEvent = (userId, event, detail = {}) =>
     adminPost('account_security_events', { user_id: userId, event, detail })
@@ -166,15 +159,7 @@ const createSupabaseApi = ({ url, publishableKey, secretKey, appUrl, rewards }) 
   // Authorisation lives in PostgreSQL (row-level security and role-checked functions).
   // These handlers only pass the caller's own token through, so a forged role here cannot help.
   const SUPPORT_LIMIT = { max: 20, windowMs: 60 * 1000 };
-  const supportHits = new Map();
-  const supportLimited = userId => {
-    const now = Date.now();
-    const recent = (supportHits.get(userId) || []).filter(ts => now - ts < SUPPORT_LIMIT.windowMs);
-    if (recent.length >= SUPPORT_LIMIT.max) { supportHits.set(userId, recent); return true; }
-    recent.push(now);
-    supportHits.set(userId, recent);
-    return false;
-  };
+  const supportLimited = userId => limits.hit('support:' + userId, SUPPORT_LIMIT.max, SUPPORT_LIMIT.windowMs);
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const STATUSES = ['bot', 'waiting', 'assigned', 'resolved'];
   const PRIORITIES = ['low', 'normal', 'high', 'urgent'];
@@ -189,7 +174,7 @@ const createSupabaseApi = ({ url, publishableKey, secretKey, appUrl, rewards }) 
   };
 
   const postSupportMessage = async (userId, token, text) => {
-    if (supportLimited(userId)) throw exposed(429, 'You are sending messages too quickly. Please wait a minute and try again.');
+    if (await supportLimited(userId)) throw exposed(429, 'You are sending messages too quickly. Please wait a minute and try again.');
     const raw = String(text ?? '');
     if (raw.length > 1000) throw exposed(400, 'Message is too long (1000 characters maximum)');
     const result = BOT.answer(raw);
@@ -242,22 +227,7 @@ const createSupabaseApi = ({ url, publishableKey, secretKey, appUrl, rewards }) 
     'image/jpeg': { ext: 'jpg', magic: [0xff, 0xd8, 0xff] },
     'application/pdf': { ext: 'pdf', magic: [0x25, 0x50, 0x44, 0x46, 0x2d] }
   };
-  const attachHits = new Map();
-  const attachLimited = userId => {
-    const now = Date.now();
-    if (attachHits.size > 10000) {
-      for (const [key, values] of attachHits) {
-        const live = values.filter(ts => now - ts < 10 * 60 * 1000);
-        if (live.length) attachHits.set(key, live);
-        else attachHits.delete(key);
-      }
-    }
-    const recent = (attachHits.get(userId) || []).filter(ts => now - ts < 10 * 60 * 1000);
-    if (recent.length >= 5) { attachHits.set(userId, recent); return true; }
-    recent.push(now);
-    attachHits.set(userId, recent);
-    return false;
-  };
+  const attachLimited = userId => limits.hit('attach:' + userId, 5, 10 * 60 * 1000);
   // Keep only the base name, without paths or control characters.
   const sanitizeFileName = raw => {
     const name = String(raw || '').split(/[\\/]/).pop().replace(/[\u0000-\u001f\u007f]/g, '').trim();
@@ -352,7 +322,7 @@ const createSupabaseApi = ({ url, publishableKey, secretKey, appUrl, rewards }) 
   });
 
   const uploadAttachment = async (uid, token, body) => {
-    if (attachLimited(uid)) throw exposed(429, 'Too many attachments. Please wait a few minutes and try again.');
+    if (await attachLimited(uid)) throw exposed(429, 'Too many attachments. Please wait a few minutes and try again.');
     const state = await supportState(uid, token);
     if (!state.conversation || state.conversation.status === 'resolved') {
       throw exposed(400, 'Send a message first, then attach a file to your open conversation.');
@@ -600,19 +570,19 @@ const createSupabaseApi = ({ url, publishableKey, secretKey, appUrl, rewards }) 
       if (route === 'POST /api/login') {
         const name = String(body.username || '').trim().toLowerCase();
         const key = loginKey(req, name);
-        if (isLimited(key)) return response(res, 429, { error: 'Too many attempts. Try again in 15 minutes.' });
+        if (await limits.isLimited(key)) return response(res, 429, { error: 'Too many attempts. Try again in 15 minutes.' });
         const session = await signIn(name, String(body.password || ''));
         if (!session) {
-          recordFail(key);
+          await limits.recordFail(key);
           return response(res, 401, { error: 'Wrong username or password' });
         }
-        clearFails(key);
+        await limits.clearFails(key);
         logEvent(session.user.id, 'login');
         return response(res, 200, { token: session.access_token, user: await userView(session.user, session.access_token), config: CONFIG }, cookieHeaders(session));
       }
       if (route === 'POST /api/forgot') {
         const email = String(body.email || '').trim().toLowerCase();
-        if (email && !mailThrottled('forgot:' + email)) await json(`${base}/auth/v1/recover`, { method: 'POST', headers: authHeaders(publishableKey), body: JSON.stringify({ email, redirect_to: appUrl + '/' }) });
+        if (email && !(await mailThrottled('forgot:' + email))) await json(`${base}/auth/v1/recover`, { method: 'POST', headers: authHeaders(publishableKey), body: JSON.stringify({ email, redirect_to: appUrl + '/' }) });
         return response(res, 200, { ok: true });
       }
       if (route === 'POST /api/logout') {
@@ -667,7 +637,7 @@ const createSupabaseApi = ({ url, publishableKey, secretKey, appUrl, rewards }) 
       }
       if (route === 'POST /api/resend-verification') {
         if (authUser.email_confirmed_at) return response(res, 200, { ok: true });
-        if (mailThrottled('resend:' + authUser.id)) return response(res, 429, { error: 'Please wait a minute before requesting another email.' });
+        if (await mailThrottled('resend:' + authUser.id)) return response(res, 429, { error: 'Please wait a minute before requesting another email.' });
         await json(`${base}/auth/v1/resend`, { method: 'POST', headers: authHeaders(publishableKey), body: JSON.stringify({ type: 'signup', email: authUser.email, options: { emailRedirectTo: appUrl + '/' } }) });
         return response(res, 200, { ok: true });
       }

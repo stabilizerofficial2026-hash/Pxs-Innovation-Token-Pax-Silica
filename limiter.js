@@ -27,9 +27,39 @@ const clientIp = req => {
 };
 const loginKey = (req, name) => clientIp(req) + '|' + name;
 
-setInterval(() => {
-  const now = Date.now();
-  for (const [k, f] of fails) if (now - f.first >= LOGIN_WINDOW) fails.delete(k);
-}, LOGIN_WINDOW).unref();
+// Cloudflare Workers do not keep timers between requests, so the cleanup loop runs only on Node.
+const IS_WORKER = typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers';
+if (!IS_WORKER) {
+  setInterval(() => {
+    const now = Date.now();
+    for (const [k, f] of fails) if (now - f.first >= LOGIN_WINDOW) fails.delete(k);
+  }, LOGIN_WINDOW).unref();
+}
 
-module.exports = { isLimited, recordFail, clearFails, clientIp, loginKey, LOGIN_WINDOW, LOGIN_MAX_FAILS };
+// Async limiter used by the Supabase API. This default is in-memory (per process).
+// The Cloudflare build injects a Durable Object-backed limiter with the same shape.
+// Each API instance gets its own sliding-window state, as the original in-memory counters did.
+const createMemoryLimits = () => {
+  const hitLog = new Map();
+  return {
+  isLimited: async key => isLimited(key),
+  recordFail: async key => recordFail(key),
+  clearFails: async key => clearFails(key),
+  // Sliding window: true when `key` already has `max` hits inside the last `windowMs`.
+  hit: async (key, max, windowMs) => {
+    const now = Date.now();
+    if (hitLog.size > 10000) {
+      for (const [k, e] of hitLog) if (!e.ts.some(t => now - t < e.windowMs)) hitLog.delete(k);
+    }
+    const entry = hitLog.get(key) || { ts: [], windowMs };
+    entry.windowMs = windowMs;
+    entry.ts = entry.ts.filter(t => now - t < windowMs);
+    hitLog.set(key, entry);
+    if (entry.ts.length >= max) return true;
+    entry.ts.push(now);
+    return false;
+  }
+  };
+};
+
+module.exports = { isLimited, recordFail, clearFails, clientIp, loginKey, LOGIN_WINDOW, LOGIN_MAX_FAILS, createMemoryLimits };
