@@ -1,0 +1,10 @@
+name = "pxs-innovation-token"
+main = "worker.js"
+compatibility_date = "2026-12-15"
+
+[observability]
+enabled = true
+
+# Public Supabase project configuration is managed in the Cloudflare dashboard.
+# Privileged credentials must be added with: wrangler secret put SECRET_NAME
+# Never commit service-role keys, database passwords, or wallet signing keys.
