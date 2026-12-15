@@ -37,7 +37,7 @@ crons = ["*/15 * * * *"]
 [vars]
 NODE_ENV = "production"
 # Must match the exact public origin (custom domain) registered in Supabase Auth redirect URLs.
-APP_URL = "https://REPLACE-WITH-YOUR-DOMAIN"
+APP_URL = "https://pxs-coin.pxs-innovation-token.workers.dev"
 # Public project URLs are not secret.
-SUPABASE_A_URL = "https://REPLACE-PROJECT-A.supabase.co"
-SUPABASE_B_URL = "https://REPLACE-PROJECT-B.supabase.co"
+SUPABASE_A_URL = "https://hfxpoeevktkbymnfovvk.supabase.co"
+SUPABASE_B_URL = "https://ltljcxsyfhrychoxyugo.supabase.co"
